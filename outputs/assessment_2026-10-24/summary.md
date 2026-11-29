@@ -79,7 +79,7 @@ Sum of the scores divided by the maximum possible score (2 for each applicable c
 | M4 | Licence | yes | 30 | 0 | 6 | 0 | 0 | 0 | automatic 36 |
 | M5 | Free access | no | 33 | 0 | 0 | 3 | 0 | 0 | reviewed 36 |
 | M6 | Mode of distribution | no | 27 | 6 | 3 | 0 | 0 | 0 | automatic 32, reviewed 4 |
-| M7 | Persistent identifier | no | 33 | 3 | 0 | 0 | 0 | 0 | automatic 36 |
+| M7 | Persistent identifier | no | 33 | 3 | 0 | 0 | 0 | 0 | reviewed 36 |
 | M8 | Personal data | no | 28 | 5 | 0 | 3 | 0 | 0 | reviewed 36 |
 | M9 | High-value designation | no | 21 | 0 | 3 | 12 | 0 | 0 | automatic 24 |
 | M10 | API and bulk download | no | 9 | 15 | 0 | 12 | 0 | 0 | reviewed 36 |
