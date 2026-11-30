@@ -4,17 +4,45 @@ Quality and AI-readiness assessment of the open datasets published on [data.gov.
 
 Internship project of the MSc in Electronic Governance (University of the Aegean) at the Open Technologies Alliance (GFOSS / ΕΕΛΛΑΚ), supervised by Mr Alexandros Melidis. October – December 2026.
 
-> **Περίληψη στα ελληνικά.** Μελέτη της ποιότητας και της ετοιμότητας για τεχνητή νοημοσύνη (ΤΝ) των ανοιχτών δεδομένων του data.gov.gr, στο πλαίσιο πρακτικής άσκησης του ΠΜΣ «Ηλεκτρονική Διακυβέρνηση» του Πανεπιστημίου Αιγαίου στην ΕΕΛΛΑΚ. Αξιολογούνται 36 σύνολα δεδομένων σε τρία επίπεδα (ποιότητα, μεταδεδομένα και νομικό καθεστώς, ετοιμότητα για ΤΝ), ελέγχεται η συμμόρφωση των συνόλων υψηλής αξίας με τον Κανονισμό (ΕΕ) 2023/138 και εντοπίζονται τα σύνολα που γίνονται «έτοιμα για ΤΝ» με μικρή προσπάθεια. Υπολογίζεται επίσης, για όλο τον κατάλογο, ο βαθμός ποιότητας των μεταδεδομένων (MQA) της data.europa.eu και συγκρίνεται με τις τιμές της ίδιας της data.europa.eu. Το αποθετήριο περιέχει και εργαλείο αξιολόγησης, ως εντολή και ως δημόσια σελίδα, που εφαρμόζει σε οποιοδήποτε σύνολο της πύλης τους εννέα ελέγχους των μεταδεδομένων. Ο κώδικας, τα δεδομένα και κάθε απόφαση καταγράφονται σε αυτό το αποθετήριο, ώστε η εργασία να μπορεί να επαναληφθεί. Τα παραδοτέα προς τον επιβλέποντα συντάσσονται στα ελληνικά· το αποθετήριο τηρείται στα αγγλικά.
+> **Περίληψη στα ελληνικά.** Μελέτη της ποιότητας και της ετοιμότητας για τεχνητή νοημοσύνη (ΤΝ) των ανοιχτών δεδομένων του data.gov.gr, στο πλαίσιο πρακτικής άσκησης του ΠΜΣ «Ηλεκτρονική Διακυβέρνηση» του Πανεπιστημίου Αιγαίου στην ΕΕΛΛΑΚ. Αξιολογούνται 36 σύνολα δεδομένων σε τρία επίπεδα (ποιότητα, μεταδεδομένα και νομικό καθεστώς, ετοιμότητα για ΤΝ), ελέγχεται η συμμόρφωση των συνόλων υψηλής αξίας με τον Κανονισμό (ΕΕ) 2023/138 και εντοπίζονται τα σύνολα που γίνονται «έτοιμα για ΤΝ» με μικρή προσπάθεια. Σύνολα υψηλής αξίας είναι τα δεδομένα που απαριθμεί το Παράρτημα του Κανονισμού αυτού, σε έξι κατηγορίες· η ενότητα «High-value datasets and the Annex» εξηγεί το Παράρτημα, τα «σημεία» του και τις δύο αναγνώσεις του σημείου 2.1. Υπολογίζεται επίσης, για όλο τον κατάλογο, ο βαθμός ποιότητας των μεταδεδομένων (MQA) της data.europa.eu και συγκρίνεται με τις τιμές της ίδιας της data.europa.eu. Το αποθετήριο περιέχει και εργαλείο αξιολόγησης, ως εντολή και ως δημόσια σελίδα, που εφαρμόζει σε οποιοδήποτε σύνολο της πύλης τους εννέα ελέγχους των μεταδεδομένων. Ο κώδικας, τα δεδομένα και κάθε απόφαση καταγράφονται σε αυτό το αποθετήριο, ώστε η εργασία να μπορεί να επαναληφθεί. Τα παραδοτέα προς τον επιβλέποντα συντάσσονται στα ελληνικά· το αποθετήριο τηρείται στα αγγλικά.
 
 ## Scope
 
 - Assessment of a sample of 36 data.gov.gr datasets on three levels: data quality; metadata and legal status; AI-readiness.
-- Compliance check of the high-value datasets against Implementing Regulation (EU) 2023/138, reported separately from the scores as a compliance table (yes or no for each requirement).
+- Compliance check of the high-value datasets against Implementing Regulation (EU) 2023/138, reported separately from the scores as a compliance table (yes or no for each requirement); what these datasets are is explained in [High-value datasets and the Annex](#high-value-datasets-and-the-annex-of-regulation-eu-2023138).
 - Identification of the datasets that can become "AI-ready" with little effort, and of the data missing from the portal.
 - The Metadata Quality Assessment (MQA) of data.europa.eu, computed by the project for the whole catalogue on what the DCAT-AP export of the portal writes, and compared with the values of data.europa.eu; a measure next to the criteria, which changes no score of the assessment.
 - An open assessment tool for any dataset of the portal, as a command and as a public page: it scores the nine criteria that the metadata decide and lists the other fourteen as a checklist (see [Assessment tool](#assessment-tool)).
 
 The methodology and every decision are recorded in this repository, so that the work can be reproduced or continued by others.
+
+## High-value datasets and the Annex of Regulation (EU) 2023/138
+
+High-value datasets are public data that EU law singles out as especially useful to society and the economy, for example the observations of weather stations or the boundaries of municipalities. Commission Implementing Regulation (EU) 2023/138 of 21 December 2022 (OJ L 19, 20.1.2023, p. 43; official text on [EUR-Lex](https://eur-lex.europa.eu/eli/reg_impl/2023/138)), which applies from 9 June 2024, lists them and sets how they are published: in machine-readable formats through APIs and, where its Annex says so, as a bulk download (Article 3), under the Creative Commons BY 4.0 licence or an equivalent or less restrictive open licence (Article 4). They are also free of charge (Directive (EU) 2019/1024, Article 14(1)).
+
+The Regulation has two parts. Its articles are the rules for the bodies that hold such data. Its **Annex** is the list of the data, in six chapters, one for each category:
+
+| Chapter | Category | Examples |
+| --- | --- | --- |
+| 1 | Geospatial | administrative units, cadastral parcels |
+| 2 | Earth observation and environment | protected sites, land cover |
+| 3 | Meteorological | observations of weather stations |
+| 4 | Statistics | population, unemployment |
+| 5 | Companies and company ownership | basic company information |
+| 6 | Mobility | road transport network |
+
+Each chapter is divided into numbered **points**. The first point of a chapter (1.1, 2.1, up to 6.1), "Datasets in scope", says which datasets are covered; the points after it (1.2, 2.2 and so on; chapter 6 has two, 6.2 and 6.3) set the arrangements for their publication and re-use. The study counts 66 datasets named in the six first points (`criteria/hvd_annex_items.csv`).
+
+**Point 2.1** says which environmental data are high-value, in two parts: two tables of themes (for example hydrography, land cover, protected sites, noise and waste), and one sentence that adds "all 'Environmental information', as defined in Article 2 of Directive 2003/4/EC", which also covers plans and administrative acts that affect the environment. The study therefore reports two readings. The **narrow reading** counts the themes of the tables only; the **broad reading** counts the sentence as well. A map of the streams of an area is high-value under both readings; the scan of an amendment of a town plan only under the broad one.
+
+What the study takes from the Annex:
+
+- its six categories, to compose the high-value group of the sample, 24 of the 36 datasets (`03_sample.py`, `DECISIONS.md` #17);
+- its list, to judge whether the content of each of these 24 datasets is in the Annex: 12 are, 6 are not and 6 are doubtful (`criteria/hvd_marking.csv`, `DECISIONS.md` #58); the compliance table is counted over the 12;
+- the 66 datasets that it names, to find what the portal lacks: 20 are on the portal, 33 partly and 13 are missing (`16_hvd_annex_coverage.py`, `DECISIONS.md` #61);
+- point 2.1, to measure the two readings on the 11,938 map layers of the portal: 3,383 are high-value under the narrow reading and 10,188 under the broad one (`17_hvd_broad_reading.py`, `DECISIONS.md` #62).
+
+The recommendations in `deliverables/recommendations/` explain the same notions in plain Greek.
 
 ## Limitations
 
