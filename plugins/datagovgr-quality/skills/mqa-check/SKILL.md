@@ -1,6 +1,6 @@
 ---
 name: mqa-check
-description: Computes the Metadata Quality Assessment (MQA) score of data.europa.eu, 0 to 7.5, for a dataset or a whole catalogue of the Greek open data portal data.gov.gr, and explains which metadata fields would raise it. Use whenever the user names a data.gov.gr dataset (name, identifier or address), attaches a package_show or package_search reply or a catalogue snapshot, or asks about the MQA, the metadata quality, the DCAT-AP completeness or the data.europa.eu rating of data.gov.gr data, also in Greek (βαθμός MQA, ποιότητα μεταδεδομένων, αξιολόγηση συνόλου του data.gov.gr), even when the word MQA is not used.
+description: Computes the Metadata Quality Assessment (MQA) score of data.europa.eu, 0 to 7.5, for a dataset or a whole catalogue of the Greek open data portal data.gov.gr, and explains which metadata fields would raise it. Use whenever the user names a data.gov.gr dataset (name, identifier or address), attaches a package_show or package_search reply or a catalogue snapshot, or asks, in English or Greek, about the MQA, the metadata quality or the data.europa.eu rating of data.gov.gr data.
 license: EUPL-1.2
 compatibility: Requires Python 3.10 or later (standard library only). Reading a record straight from data.gov.gr needs network access to that host; without it the record is given as a file.
 metadata:

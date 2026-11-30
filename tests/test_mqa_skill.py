@@ -122,7 +122,8 @@ class ManifestTest(unittest.TestCase):
         self.assertEqual(name, SKILL.name)
         self.assertRegex(name, r"^[a-z0-9]+(-[a-z0-9]+)*$")
         self.assertLessEqual(len(name), 64)
-        self.assertLessEqual(len(description), 1024)
+        # 500: the page of an uploaded skill shows the first 500 characters of its description.
+        self.assertLessEqual(len(description.encode("utf-8")), 500)
         self.assertNotRegex(description, r"[<>]")
         keys = set(re.findall(r"^([a-z-]+):", front, re.MULTILINE))
         self.assertLessEqual(keys, {"name", "description", "license", "compatibility", "metadata", "allowed-tools"})
