@@ -1,0 +1,456 @@
+{
+  "snapshot": "catalog_2026-10-24.jsonl.gz",
+  "method": "https://data.europa.eu/mqa/methodology",
+  "options": {
+    "embedded_services": true,
+    "described_services": true,
+    "access_url_fallback": true,
+    "portal_page_accessible": true,
+    "blank_is_set": true,
+    "format_synonyms": true
+  },
+  "summary": {
+    "records": 22993,
+    "excluded": 0,
+    "catalogue_score": 6.063952552805494,
+    "bands": {
+      "Excellent": 21646,
+      "Good": 1347,
+      "Sufficient": 0
+    },
+    "kinds": {
+      "data-service": {
+        "records": 127,
+        "mean": 5.038385826771654
+      },
+      "dataset": {
+        "records": 22805,
+        "mean": 6.076644068892838
+      },
+      "decision": {
+        "records": 61,
+        "mean": 3.4543943533697634
+      }
+    },
+    "dataset_mean": 6.24769495063715,
+    "distribution_mean": 6.113546137647722,
+    "distributions": 86903,
+    "services": 2109,
+    "records_with_services": 1540,
+    "service_origins": {
+      "access-service address": {
+        "services": 135,
+        "records": 79
+      },
+      "data service of the portal": {
+        "services": 331,
+        "records": 331
+      },
+      "DataStore of the portal": {
+        "services": 1643,
+        "records": 1140
+      }
+    },
+    "coverage": {
+      "dataset": {
+        "title": {
+          "label": "Title",
+          "weight": 1.0,
+          "met": 22993,
+          "total": 22993
+        },
+        "description": {
+          "label": "Description",
+          "weight": 1.0,
+          "met": 22985,
+          "total": 22993
+        },
+        "keyword": {
+          "label": "Keyword usage",
+          "weight": 0.5,
+          "met": 22621,
+          "total": 22993
+        },
+        "theme": {
+          "label": "Categories",
+          "weight": 0.5,
+          "met": 22368,
+          "total": 22993
+        },
+        "spatial": {
+          "label": "Geo search",
+          "weight": 0.5,
+          "met": 22019,
+          "total": 22993
+        },
+        "temporal": {
+          "label": "Temporal coverage",
+          "weight": 0.5,
+          "met": 21620,
+          "total": 22993
+        },
+        "modified": {
+          "label": "Modification date",
+          "weight": 0.25,
+          "met": 22993,
+          "total": 22993
+        },
+        "issued": {
+          "label": "Date of issue",
+          "weight": 0.25,
+          "met": 22993,
+          "total": 22993
+        },
+        "relation": {
+          "label": "Related resource",
+          "weight": 0.25,
+          "met": 0,
+          "total": 22993
+        },
+        "legislation": {
+          "label": "Applicable legislation",
+          "weight": 0.25,
+          "met": 15487,
+          "total": 22993
+        },
+        "identifier": {
+          "label": "Identifier",
+          "weight": 0.25,
+          "met": 22993,
+          "total": 22993
+        },
+        "landing_page": {
+          "label": "Landing page",
+          "weight": 0.25,
+          "met": 22993,
+          "total": 22993
+        },
+        "adms_identifier": {
+          "label": "Identifier (ADMS)",
+          "weight": 0.25,
+          "met": 0,
+          "total": 22993
+        },
+        "publisher": {
+          "label": "Publisher",
+          "weight": 0.5,
+          "met": 22368,
+          "total": 22993
+        },
+        "contact_point": {
+          "label": "Contact point",
+          "weight": 0.5,
+          "met": 7708,
+          "total": 22993
+        },
+        "access_rights_vocabulary": {
+          "label": "Access rights vocabulary",
+          "weight": 0.25,
+          "met": 22917,
+          "total": 22993
+        },
+        "access_rights": {
+          "label": "Access rights",
+          "weight": 0.25,
+          "met": 22917,
+          "total": 22993
+        },
+        "provenance": {
+          "label": "Provenance",
+          "weight": 0.25,
+          "met": 0,
+          "total": 22993
+        }
+      },
+      "distribution": {
+        "description": {
+          "label": "Description",
+          "weight": 0.5,
+          "met": 85307,
+          "total": 86903
+        },
+        "title": {
+          "label": "Title",
+          "weight": 0.25,
+          "met": 86902,
+          "total": 86903
+        },
+        "issued": {
+          "label": "Date of issue",
+          "weight": 0.25,
+          "met": 86903,
+          "total": 86903
+        },
+        "modified": {
+          "label": "Modification date",
+          "weight": 0.25,
+          "met": 86903,
+          "total": 86903
+        },
+        "access_url": {
+          "label": "Access URL",
+          "weight": 1.0,
+          "met": 84359,
+          "total": 86903
+        },
+        "format": {
+          "label": "Format",
+          "weight": 0.5,
+          "met": 84047,
+          "total": 86903
+        },
+        "access_url_test": {
+          "label": "Access URL accessibility test",
+          "weight": 0.25,
+          "met": 71624,
+          "total": 86903
+        },
+        "download_url": {
+          "label": "Download URL",
+          "weight": 0.25,
+          "met": 83227,
+          "total": 86903
+        },
+        "download_url_test": {
+          "label": "Download URL accessibility test",
+          "weight": 0.25,
+          "met": 72416,
+          "total": 86903
+        },
+        "media_type": {
+          "label": "Media type",
+          "weight": 0.25,
+          "met": 46885,
+          "total": 86903
+        },
+        "byte_size": {
+          "label": "File size",
+          "weight": 0.25,
+          "met": 74683,
+          "total": 86903
+        },
+        "format_vocabulary": {
+          "label": "Format from vocabulary",
+          "weight": 0.5,
+          "met": 83102,
+          "total": 86903
+        },
+        "non_proprietary": {
+          "label": "Non-proprietary",
+          "weight": 0.5,
+          "met": 54687,
+          "total": 86903
+        },
+        "machine_readable": {
+          "label": "Machine readable",
+          "weight": 0.5,
+          "met": 53977,
+          "total": 86903
+        },
+        "media_type_vocabulary": {
+          "label": "Media type from vocabulary",
+          "weight": 0.25,
+          "met": 46883,
+          "total": 86903
+        },
+        "license": {
+          "label": "License information",
+          "weight": 0.5,
+          "met": 83239,
+          "total": 86903
+        },
+        "license_vocabulary": {
+          "label": "License vocabulary",
+          "weight": 0.5,
+          "met": 83239,
+          "total": 86903
+        },
+        "rights": {
+          "label": "Rights",
+          "weight": 0.25,
+          "met": 76084,
+          "total": 86903
+        },
+        "documentation": {
+          "label": "Documentation",
+          "weight": 0.25,
+          "met": 0,
+          "total": 86903
+        },
+        "status": {
+          "label": "Status",
+          "weight": 0.25,
+          "met": 0,
+          "total": 86903
+        }
+      },
+      "data service": {
+        "title": {
+          "label": "Title",
+          "weight": 1.0,
+          "met": 1974,
+          "total": 2109
+        },
+        "keyword": {
+          "label": "Keyword usage",
+          "weight": 0.5,
+          "met": 0,
+          "total": 2109
+        },
+        "theme": {
+          "label": "Categories",
+          "weight": 0.5,
+          "met": 0,
+          "total": 2109
+        },
+        "endpoint_url": {
+          "label": "Endpoint URL",
+          "weight": 1.0,
+          "met": 1974,
+          "total": 2109
+        },
+        "endpoint_url_test": {
+          "label": "Endpoint URL accessibility test",
+          "weight": 0.25,
+          "met": 0,
+          "total": 2109
+        },
+        "landing_page_test": {
+          "label": "Landing page accessibility test",
+          "weight": 0.25,
+          "met": 0,
+          "total": 2109
+        },
+        "format": {
+          "label": "Format",
+          "weight": 0.25,
+          "met": 0,
+          "total": 2109
+        },
+        "landing_page": {
+          "label": "Landing page",
+          "weight": 0.25,
+          "met": 0,
+          "total": 2109
+        },
+        "format_vocabulary": {
+          "label": "Format from vocabulary",
+          "weight": 0.25,
+          "met": 0,
+          "total": 2109
+        },
+        "conforms_to": {
+          "label": "Conforms To",
+          "weight": 0.5,
+          "met": 0,
+          "total": 2109
+        },
+        "endpoint_description": {
+          "label": "Endpoint description",
+          "weight": 0.5,
+          "met": 0,
+          "total": 2109
+        },
+        "serves_dataset": {
+          "label": "Serves dataset",
+          "weight": 0.5,
+          "met": 0,
+          "total": 2109
+        },
+        "publisher": {
+          "label": "Publisher",
+          "weight": 0.5,
+          "met": 0,
+          "total": 2109
+        },
+        "license": {
+          "label": "License information",
+          "weight": 0.25,
+          "met": 840,
+          "total": 2109
+        },
+        "license_vocabulary": {
+          "label": "License vocabulary",
+          "weight": 0.25,
+          "met": 840,
+          "total": 2109
+        },
+        "description": {
+          "label": "Description",
+          "weight": 0.25,
+          "met": 1974,
+          "total": 2109
+        },
+        "access_rights": {
+          "label": "Access rights",
+          "weight": 0.25,
+          "met": 0,
+          "total": 2109
+        },
+        "documentation": {
+          "label": "Documentation",
+          "weight": 0.25,
+          "met": 840,
+          "total": 2109
+        }
+      }
+    },
+    "test_bases": {
+      "access_url_test": {
+        "link checker of the portal": 61324,
+        "no check": 9354,
+        "invalid address": 313,
+        "page of the dataset on the portal": 13681,
+        "no address": 2231
+      },
+      "download_url_test": {
+        "link checker of the portal": 66311,
+        "no check": 3259,
+        "invalid address": 374,
+        "no address": 3302,
+        "page of the dataset on the portal": 13657
+      }
+    },
+    "service_test_bases": {
+      "endpoint_url_test": {
+        "no check": 1974
+      }
+    }
+  },
+  "effects": [
+    {
+      "rule": "(4) an access-service address written alone counts as a data service with score 0",
+      "catalogue_score": 6.0704475758169565
+    },
+    {
+      "rule": "(correction of 2026-11-30) the data services that the export describes: the data services of the portal and the API of the DataStore",
+      "catalogue_score": 6.104211729437426
+    },
+    {
+      "rule": "(correction of 2026-11-30) the field url is the access URL when access_url and download_url are both empty",
+      "catalogue_score": 6.0578571075972
+    },
+    {
+      "rule": "(5) the page of the dataset on the portal counts as accessible",
+      "catalogue_score": 6.020868843934484
+    },
+    {
+      "rule": "(6) a value of spaces only counts as set",
+      "catalogue_score": 6.048484076892536
+    },
+    {
+      "rule": "(8) the conversions of formats made by the export",
+      "catalogue_score": 5.980489110793095
+    }
+  ],
+  "references": {
+    "eu_access_right.csv": "9093696eedc3cc8155cfa86f53252a408a6b13767307f367d50e4b1399984ee7",
+    "eu_file_type.csv": "c509d4248dae14187b60afb4c5af1d8e4dddd9cc86d85803a82726fed9a46f2e",
+    "eu_licence.csv": "44bed34b0b768cea1fa42f1b23af2fc9896c44c51e5b35c82688d14eba4127af",
+    "iana_media_types.csv": "878200933b3e197dbb81dd0cf0f3527878470b191c38c239df49160895c6ce5a",
+    "mqa_machine_readable.csv": "b14dba4717db229501be8b6a1c28480f0a96eeb0712c7ca4d012c3e67b272c69",
+    "mqa_non_proprietary.csv": "e315d5449aa2963e04ef3834838428c5bea6329a1e7b37a5638d98c94c5e8adb",
+    "mqa_reference_manifest.csv": "74cfe6f96d5569fd62219cbce7fb413fc0ea6309197cf8df76db80026b1d3020",
+    "mqa_format_mapping.csv": "047ca4c0d9cae1a9d5ce0af5c6d5ec1db887529eddeda661904338cb8c800430"
+  }
+}

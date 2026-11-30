@@ -1,0 +1,14 @@
+{
+  "endpoint": "https://data.europa.eu/sparql",
+  "catalogue": "http://data.europa.eu/88u/catalogue/data-gov-gr",
+  "retrieved": "2026-11-29T18:34:08+00:00",
+  "datasets": 23534,
+  "measurements": 532783,
+  "queries": 290,
+  "files": {
+    "datasets.csv": "5a8443d769b6422800e79d299e7b0790ccdb9f38b570ac66f94344ae54ca8f60",
+    "measurements.csv.gz": "af2bf9caa7000c3971c7e989ec820ada5aa02ef3879ee7c504951989714ee792",
+    "mqa_report_data-gov-gr.xlsx": "e01e01ce60c178cd216ba6c8256d45a58cf40e903c2ee1e4e1547915f0f30d43",
+    "mqa_report_data-gov-gr.pdf": "651426e5516b5f0c0a57cd5f5357708e51d5c6990e1c6a18143e861919b667ff"
+  }
+}

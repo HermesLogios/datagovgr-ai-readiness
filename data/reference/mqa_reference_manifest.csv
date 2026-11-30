@@ -1,0 +1,6 @@
+﻿file,source,retrieved,source_sha256,rows
+mqa_machine_readable.csv,https://gitlab.com/dataeuropa/vocabularies/-/raw/26e51fb388f80a16beaf7b4e73c87fbef1472e6e/piveau-machine-readable-format.rdf,2026-11-29,cb2aaaf66018bf9d14d444c89cf12cd0d586d8c307df9cf4db4a411878b13e4b,21
+mqa_non_proprietary.csv,https://gitlab.com/dataeuropa/vocabularies/-/raw/26e51fb388f80a16beaf7b4e73c87fbef1472e6e/piveau-non-proprietary-format.rdf,2026-11-29,c280822e5d133e2f2a5c94136f131f246dbc223006f220d57176948d98830cc5,29
+eu_licence.csv,http://publications.europa.eu/resource/authority/licence (RDF/XML),2026-11-29,a2897e598d305e9270c5287f74bfb67393d4cd84502f8598f6e64863b2c8ab27,175
+eu_access_right.csv,http://publications.europa.eu/resource/authority/access-right (RDF/XML),2026-11-29,0b9699da8a52299c8b71421c157abe0935eb9fafc353e10400fea1b371b98788,7
+iana_media_types.csv,https://www.iana.org/assignments/media-types/media-types.xml,2026-11-29,fd830b4bf7586db2bf8791385c827d5f3b002c705b5beba9c17d0ff6d9ce27d5,2389
