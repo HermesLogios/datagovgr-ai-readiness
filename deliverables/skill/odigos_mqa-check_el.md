@@ -9,22 +9,42 @@
 - Λογαριασμός Claude. Δικές τους δεξιότητες ανεβάζουν οι χρήστες των πλάνων Free, Pro, Max και Ultra. Στα πλάνα Team και Enterprise η δημιουργία δεξιοτήτων μπορεί να έχει απενεργοποιηθεί από τον διαχειριστή (owner).
 - Ενεργή εκτέλεση κώδικα:
   - Ατομικά πλάνα: «Settings» > «Capabilities», διακόπτης «Code execution and file creation» (στη νέα διάταξη των ρυθμίσεων λέγεται «Create and edit files»).
-  - Team και Enterprise: ο owner ανοίγει «Organization settings» > «Plugins & skills», καρτέλα «Policy», και ελέγχει ότι είναι ενεργά τα «Cloud code execution and file creation» και «Skills».
+  - Team και Enterprise: ο owner ανοίγει τις «Organization settings», πηγαίνει στο «Policy» και ελέγχει ότι είναι ενεργά τα «Cloud code execution and file creation» και «Skills». Η ομάδα ρυθμίσεων που περιέχει το «Policy» λέγεται «Plugins & skills» ή «Library»· με τη νέα διάταξη (ενότητα 2) γίνεται «Plugins».
 - Το αρχείο `mqa-check.zip`, από τον φάκελο `deliverables/skill/` του αποθετηρίου.
 
 ## 2. Εγκατάσταση στις εφαρμογές του Claude
+
+Η σελίδα από την οποία ανεβαίνει μια δεξιότητα αλλάζει όνομα: το «Customize» της πλαϊνής στήλης γίνεται «Plugins». Η νέα διάταξη ισχύει ήδη στα πλάνα Free, Pro, Max και Ultra· στα πλάνα Team δίνεται σταδιακά από τις 30/11/2026 και στα Enterprise τις εβδομάδες που ακολουθούν. Ακολουθείται η διαδρομή που ταιριάζει με την πλαϊνή στήλη.
+
+### Α. Η πλαϊνή στήλη γράφει «Plugins»
+
+Όπως εμφανίζεται στην εφαρμογή στις 30/11/2026.
+
+1. «Plugins» στην πλαϊνή στήλη.
+2. Κουμπί «Add» (δεξιά από τα φίλτρα «All», «Connectors», «Skills») και, από το μενού του, «Upload plugin».
+3. Στη σελίδα «Upload a plugin», περιοχή «Plugin file»: το αρχείο `mqa-check.zip` σύρεται μέσα στην περιοχή ή επιλέγεται με το «browse». Το αρχείο ανεβαίνει όπως είναι, χωρίς αποσυμπίεση.
+4. Κουμπί «Upload».
+5. Η δεξιότητα εμφανίζεται στη σελίδα «Plugins», στην ενότητα «Your plugins», ως «Mqa check» με ένδειξη «Skill · By you».
+
+Η επιλογή «Upload plugin» ισχύει και για δεξιότητες: η σελίδα δέχεται plugin σε αρχείο `.zip` ή `.plugin`, και δεξιότητα σε αρχείο `.skill`, `.zip` ή `.md`.
+
+### Β. Η πλαϊνή στήλη γράφει «Customize»
+
+Όπως τη γράφει η σελίδα βοήθειας «Use skills in Claude».
 
 1. «Customize» > «Skills».
 2. Κουμπί «+», μετά «+ Create skill».
 3. «Upload a skill».
 4. Επιλογή του αρχείου `mqa-check.zip`. Το αρχείο ανεβαίνει όπως είναι, χωρίς αποσυμπίεση.
-5. Η δεξιότητα εμφανίζεται στη λίστα με το όνομα `mqa-check`. Ο διακόπτης δίπλα της πρέπει να είναι ενεργός.
+5. Η δεξιότητα εμφανίζεται στη λίστα των δεξιοτήτων. Ο διακόπτης δίπλα της πρέπει να είναι ενεργός.
 
-Μετά το ανέβασμα η δεξιότητα έχει δική της σελίδα, με τίτλο «Mqa check», στη σελίδα «Plugins» της πλαϊνής στήλης (όπως εμφανίζεται στις 30/11/2026). Από εκεί:
+### Μετά το ανέβασμα
+
+Στη νέα διάταξη η δεξιότητα έχει δική της σελίδα, με τίτλο «Mqa check». Από εκεί:
 
 - «Try in chat»: δοκιμή της δεξιότητας σε νέα συνομιλία.
-- Μενού «…» > «Upload new version»: αντικατάσταση με νεότερο `mqa-check.zip`, χωρίς διαγραφή της παλιάς.
 - Μενού «…» > «Disable»: απενεργοποίηση χωρίς διαγραφή.
+- Μενού «…» > «Delete»: διαγραφή. Νεότερο `mqa-check.zip` ανεβαίνει μετά τη διαγραφή της παλιάς δεξιότητας, με τα βήματα της διαδρομής Α. Το «Upload new version» του ίδιου μενού δείχνει στο παράθυρο επιλογής αρχεία `.skill` και όχι `.zip`.
 
 ## 3. Εγκατάσταση στο Claude Code
 
@@ -86,9 +106,10 @@ python plugins\datagovgr-quality\skills\mqa-check\scripts\mqa_check.py --file da
 
 ## Πηγές
 
-Οι ρυθμίσεις και τα βήματα των εφαρμογών του Claude προέρχονται από τις σελίδες βοήθειας της Anthropic (έλεγχος: 30/11/2026). Αν τα μενού έχουν αλλάξει, ισχύουν οι σελίδες αυτές.
+Οι ρυθμίσεις και τα βήματα των εφαρμογών του Claude προέρχονται από τις σελίδες βοήθειας της Anthropic (έλεγχος: 30/11/2026). Η διαδρομή Α της ενότητας 2 και η σελίδα της δεξιότητας γράφονται όπως εμφανίζονται στην εφαρμογή την ίδια μέρα, σε ατομικό πλάνο. Αν τα μενού έχουν αλλάξει, ισχύουν οι σελίδες βοήθειας.
 
 - Χρήση και ανέβασμα δεξιοτήτων: https://support.claude.com/en/articles/12512180-use-skills-in-claude
+- Η σελίδα «Plugins», που αντικαθιστά το «Customize»: https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page
 - Δημιουργία δεξιοτήτων (μορφή του αρχείου ZIP): https://support.claude.com/en/articles/12512198-how-to-create-custom-skills
 - Εκτέλεση κώδικα και πρόσβαση στο δίκτυο: https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude
 - Plugins και marketplaces στο Claude Code: https://code.claude.com/docs/en/plugins/create-marketplace
