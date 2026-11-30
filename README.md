@@ -30,13 +30,14 @@ The methodology and every decision are recorded in this repository, so that the 
 | `aiready/` | Library and command of the assessment tool |
 | `web/` | Public page of the assessment tool, with its own `README.md` |
 | `tests/` | Tests of the assessment tool |
+| `plugins/` | The plugin `datagovgr-quality` for Claude, with the skill `mqa-check`: the MQA of a dataset or a catalogue of the portal, computed by the engine of the study (`.claude-plugin/marketplace.json` lists the plugin) |
 | `assessments/` | Reports written by the command of the tool; they stay outside the repository |
 | `data/raw/` | Raw data downloaded from the portal, unmodified |
 | `data/processed/` | Processed tables and scores |
 | `data/reference/` | Reference lists used by the checks, e.g. the EU file-type, licence and access-right vocabularies and the IANA register of media types, with their source and date |
 | `criteria/` | Assessment criteria (`criteria.csv`), manual classification of high-value content (`hvd_by_content.csv`), the scores given by the reviewer to the datasets of the sample (`sample_scores.csv`) and the card of the MQA indicators on the export of the portal (`mqa_mapping.md`, with `mqa_format_mapping.csv`) |
 | `outputs/` | Tables, charts, Croissant files, RAG collection |
-| `deliverables/` | Deliverables to the supervisor, in Greek: the recommendations of the study (`recommendations/`, Word, also in English) and the presentation of the findings (`presentation/`, PowerPoint and PDF) |
+| `deliverables/` | Deliverables to the supervisor, in Greek: the recommendations of the study (`recommendations/`, Word, also in English) the presentation of the findings (`presentation/`, PowerPoint and PDF) and the skill `mqa-check` as one archive, with its guide of installation and use (`skill/`) |
 | `DECISIONS.md` | Decision log, with date and rationale |
 | `requirements.txt` | Python libraries, with pinned versions |
 
@@ -81,6 +82,24 @@ The public page (`web/`) runs the same checks inside the browser of the visitor 
 
 On the page a visitor may also ask for a second reading of the description of a dataset by Jev, a model of TypeSafe AI, with a key of their own. The model answers five statements on what the description says, one for M1 and four for AI7, each with a probability. The reading gives no score and changes none, and it is not used in the study (`DECISIONS.md` #54). `python -m aiready.jev_trial` repeats the trial of the model on the 36 datasets of the sample; the answers of the trial of 18 November 2026 are kept in `data/processed/jev_trial_2026-11-18.json`.
 
+## Skill for Claude: MQA of a dataset
+
+The skill `mqa-check` lets Claude compute the MQA of data.europa.eu for any record of data.gov.gr, or for a whole catalogue snapshot, and explain which fields of the portal would raise the score. The score is computed by code: the skill holds an identical copy of the engine of the study (`aiready/mqa.py`, a test compares the two files) and of its reference lists, and uses only the Python standard library. It reads a record from the catalogue API of the portal, or from a file (a reply of `package_show`, a list of records or a snapshot) where the portal cannot be reached (`DECISIONS.md` #67).
+
+In Claude Code:
+
+```
+/plugin marketplace add HermesLogios/datagovgr-ai-readiness
+/plugin install datagovgr-quality@datagovgr-ai-readiness
+```
+
+In the Claude apps, the archive `deliverables/skill/mqa-check.zip` is uploaded as a skill; `deliverables/skill/odigos_mqa-check_el.md` describes the steps and the use in Greek. Without Claude, the command of the skill runs by itself:
+
+```powershell
+python plugins\datagovgr-quality\skills\mqa-check\scripts\mqa_check.py troxaia-atyxhmata
+python plugins\datagovgr-quality\skills\mqa-check\scripts\mqa_check.py --file data\raw\catalog_2026-10-24.jsonl.gz --catalogue
+```
+
 ## Licences
 
 - **Code:** EUPL-1.2 (file `LICENSE`).
@@ -118,4 +137,5 @@ Phases 1 and 2 (catalogue snapshot, first profile, selection of the sample and a
 | `21_mqa.py` | MQA of every record of a snapshot, with the current methodology of data.europa.eu (0 to 7.5), measured on what the DCAT-AP export of the portal writes (`criteria/mqa_mapping.md`): the indicators of every dataset, distribution and data service, the final score and its band, the effect of every rule set by the reviewer, and the 36 datasets of the sample next to their readiness group; no request is sent | `data/processed/mqa_records_YYYY-MM-DD.csv`, `mqa_distributions_YYYY-MM-DD.csv.gz` and `outputs/mqa_YYYY-MM-DD/` (`summary.md` and `summary.json`) |
 | `22_mqa_official.py` | The values that data.europa.eu holds for the datasets of the portal, from its public SPARQL endpoint (the 18 indicators of the dataset, its score and its final score), and the MQA report of the catalogue; it prints counts only | `data/raw/mqa_official_YYYY-MM-DD/` (`datasets.csv`, `measurements.csv.gz`, the report in xlsx and pdf, `manifest.json`) |
 | `23_mqa_comparison.py` | Comparison of the MQA of the project with the values of data.europa.eu for the records of 24 October 2026 that it has measured, with a cause for every difference of the final score, and the coverage of every indicator next to the MQA report of the catalogue | `data/processed/mqa_comparison_2026-10-24.csv` and `outputs/mqa_comparison_2026-10-24/summary.md` |
+| `build_skill.py` | Build of the skill `mqa-check` from the sources of the repository: copies of `aiready/mqa.py`, of the reference lists and of the card of the mapping into the skill folder, the table of the indicators, and the archive for upload; run whenever one of them changes (`--check` reports what is out of date) | `plugins/datagovgr-quality/skills/mqa-check/` (`scripts/mqa.py`, `references/`) and `deliverables/skill/mqa-check.zip` |
 | `criteria_views.py` | Readable versions of the assessment criteria; run whenever `criteria/criteria.csv` changes | `criteria/criteria.xlsx` and `criteria/criteria.md` |

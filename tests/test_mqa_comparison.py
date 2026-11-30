@@ -1,6 +1,7 @@
 """Tests of scripts/23_mqa_comparison.py: the matching of the datasets of data.europa.eu with the records of the
 snapshot, the causes of the differences of the final score, and the reading of the MQA report of the catalogue."""
 import importlib.util
+import os
 import tempfile
 import unittest
 from collections import Counter
@@ -42,6 +43,20 @@ def measured(final, dataset=6.0, **unmet):
     for key, metric in CMP.METRICS.items():
         values[metric] = ("false" if key in unmet else "true", WHEN)
     return values
+
+
+def open_files():
+    """Paths of the files that the process holds open, where the system lists them; None elsewhere."""
+    folder = "/proc/self/fd"
+    if not os.path.isdir(folder):
+        return None
+    found = set()
+    for name in os.listdir(folder):
+        try:
+            found.add(os.path.realpath(os.readlink(os.path.join(folder, name))))
+        except OSError:
+            continue
+    return found
 
 
 def bases(access=None, download=None):
@@ -171,6 +186,12 @@ class ReportTest(unittest.TestCase):
             path = Path(tmp) / "report.xlsx"
             book.save(path)
             report = CMP.read_report(path)
+            # The report is closed after reading: an open file cannot be removed on Windows.
+            held = open_files()
+            if held is not None:
+                self.assertNotIn(os.path.realpath(path), held)
+            os.remove(path)
+            self.assertFalse(path.exists())
         self.assertEqual(report["totals"], {"rating": 5.86, "Datasets": 15467.0, "Distributions": 36661.0,
                                             "Data service metrics": 1974.0})
         self.assertEqual(report["coverage"]["dataset"], {"title": 100.0, "contact_point": 44.4})

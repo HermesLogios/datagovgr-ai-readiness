@@ -1,0 +1,14 @@
+{
+  "name": "datagovgr-quality",
+  "displayName": "data.gov.gr quality",
+  "version": "1.0.0",
+  "description": "Metadata quality of the open data of data.gov.gr: the MQA score of data.europa.eu for a dataset or a catalogue, computed by code on the DCAT-AP export of the portal.",
+  "author": {
+    "name": "Michail Skandalidis",
+    "url": "https://github.com/HermesLogios"
+  },
+  "homepage": "https://github.com/HermesLogios/datagovgr-ai-readiness",
+  "repository": "https://github.com/HermesLogios/datagovgr-ai-readiness",
+  "license": "EUPL-1.2",
+  "keywords": ["open-data", "metadata", "mqa", "dcat-ap", "data.gov.gr"]
+}

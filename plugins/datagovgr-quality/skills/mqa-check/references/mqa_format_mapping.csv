@@ -1,0 +1,32 @@
+value,written_as,export,kind,evidence_dataset,checked
+WMS,WMS,WMS_SRVC,synonym,gis-ypen-wfd-wms-kallikratikoi_dimoi,2026-11-29
+WFS,WFS,WFS_SRVC,synonym,gis-ypen-42b6dcb3-2ee7-44e2-84a9-70f14c8e9f7e,2026-11-29
+SHAPE-ZIP,SHAPE-ZIP; shape-zip,SHP,synonym,gis-ypen-wfd-wms-kallikratikoi_dimoi; larissa-gonies-anakyklosis,2026-11-29
+SHP ZIP,shp zip,SHP,synonym,aitiseis-egkrisis-ekmetalleysis-latomeion-se-dimosia-ektasi-anatoliki-makedonia-thraki,2026-11-29
+TIF,TIF,TIFF,synonym,arxeio-palaioi-xartes-athina,2026-11-29
+GZ,GZ,GZIP,synonym,pdb-9g49-cryo-em-reconstruction-of-the-full-length-e-coli-transmembrane-formate-transporter-foca,2026-11-29
+MD,MD,MARKDOWN,synonym,diakopes-ydrodotisis-deya-ko,2026-11-29
+GEOPACKAGE,GeoPackage,GPKG,synonym,pt_geochoriki-pliroforia,2026-11-29
+CSV,CSV; .csv,CSV,code,gis-ypen-wfd-wms-kallikratikoi_dimoi; 1i-anamorfosi-2026-dimoy-irakleioy-attikis,2026-11-29
+GEOJSON,GeoJSON,GEOJSON,code,gis-ypen-wfd-wms-kallikratikoi_dimoi,2026-11-29
+KML,KML,KML,code,gis-ypen-wfd-wms-kallikratikoi_dimoi,2026-11-29
+XML,XML,XML,code,gis-ypen-wfd-wms-kallikratikoi_dimoi,2026-11-29
+ZIP,ZIP,ZIP,code,arxeio-palaioi-xartes-athina,2026-11-29
+XLSX,.xlsx,XLSX,code,athlitikes-egkatastaseis,2026-11-29
+MARKDOWN,Markdown,MARKDOWN,code,mikroviologikes-analyseis-posimou-nerou-deya-ko,2026-11-29
+ASHX,ASHX,text,text,espa-2014-2020-pra3eis-ana-perifereia-krhths,2026-11-29
+URL,URL; url,text,text,attica-409-arxeio-apologistikwn-stoixeiwn; apofaseis-dimarchou-mykonos,2026-11-29
+PHP,PHP,text,text,8emata-synedriasewn-dhmotikhs-epitrophs-paideias,2026-11-29
+ASPX,ASPX,text,text,8eseis-e3odoy-twn-egkatastasewn-epe3ergasias-lymatwn,2026-11-29
+LINK,LINK,text,text,anoichtos-proypologismos-dimoy-kalamarias,2026-11-29
+JSP,JSP,text,text,epixeirhmatikos-katalogos,2026-11-29
+XLB,xlb,text,text,arkheio-drasterioteton-tmematos-demosion-kai-diethnon-skheseon-0,2026-11-29
+CIF,cif,text,text,crystal-structure-of-odorant-binding-protein-4-from-anopheles-gambiae-agamobp4-at-ph-8-5,2026-11-29
+CSW,csw,text,text,gis-ypen-42b6dcb3-2ee7-44e2-84a9-70f14c8e9f7e,2026-11-29
+UNKNOWN,Unknown,text,text,data-nap-gov-gr-multimodal-trip-planner,2026-11-29
+OPENXML,openxml,text,text,arkheio-geographikes-apodoses-geodaitikon-semeion-anaphoras-trigonometrikon-staseon-kai-reper,2026-11-29
+DATA,data,text,text,arkheio-drasterioteton-tmematos-politikes-prostasias,2026-11-29
+ESRI REST,Esri REST,text,text,apd-kritis-harv2-2006-7,2026-11-29
+TEXT/MARKDOWN,text/markdown (with a media type),text,text,timologiaki-politiki-deya-ko,2026-11-29
+APPLICATION/VND.RAR,application/vnd.rar (without a media type),media type,media type,aktes-kolymvisis-dytikis-elladas-2024,2026-11-29
+,(empty),none,none,dedomena-dhmosias-ygei,2026-11-29

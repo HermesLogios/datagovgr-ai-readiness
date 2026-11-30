@@ -1,0 +1,14 @@
+{
+  "name": "datagovgr-ai-readiness",
+  "description": "Tools of the study on the quality and AI-readiness of the open data of data.gov.gr",
+  "owner": {
+    "name": "Michail Skandalidis"
+  },
+  "plugins": [
+    {
+      "name": "datagovgr-quality",
+      "source": "./plugins/datagovgr-quality",
+      "description": "The MQA score of data.europa.eu for a dataset or a catalogue of data.gov.gr, computed by code on the DCAT-AP export of the portal"
+    }
+  ]
+}

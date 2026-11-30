@@ -335,9 +335,13 @@ def read_report(path: Path) -> dict:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         workbook = load_workbook(path, read_only=True, data_only=True)
+    try:
+        rows = [list(cells) for cells in workbook.worksheets[0].iter_rows(values_only=True)]
+    finally:
+        workbook.close()   # a workbook opened for reading only keeps its file open until it is closed
     report = {"totals": {}, "coverage": {"dataset": {}, "distribution": {}, "data service": {}}}
     section = None
-    for cells in workbook.worksheets[0].iter_rows(values_only=True):
+    for cells in rows:
         values = [cell for cell in cells if cell is not None]
         if not values:
             continue
