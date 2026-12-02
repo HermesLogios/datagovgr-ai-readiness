@@ -1110,7 +1110,7 @@ def check_q6(dataset: dict) -> dict:
     known = [level for level, _ in levels if level]
     best = max(known, default=0)
     formats = sorted({declared_format(resource) or "(none)" for resource in resources})
-    provisional = bool(undetermined) and best < 3
+    provisional = bool(undetermined) and 0 < best < 3
 
     if not resources:
         score, reason = None, "no resources: nothing to rate"

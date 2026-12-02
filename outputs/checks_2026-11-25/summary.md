@@ -309,7 +309,7 @@ Metadata part only: the declared frequency against the last upload known to the 
 
 ## Q6 Format (5-star scale)
 
-Rated from the declared formats and the DataStore tables of the portal; the content of the files is verified only in the sample (DECISIONS.md #35, #56). Counted over the 22,510 datasets whose best resource has a known level; 571 datasets are undetermined (compressed archives whose content is not named, or no format) and 76 have no resources. 648 of the rated datasets are provisional: an archive with unknown content could raise their level. 631 datasets reach 3 stars only through the DataStore of the portal, which serves as JSON the records of files uploaded in a vendor-specific format.
+Rated from the declared formats and the DataStore tables of the portal; the content of the files is verified only in the sample (DECISIONS.md #35, #56). Counted over the 22,510 datasets whose best resource has a known level; 571 datasets are undetermined (compressed archives whose content is not named, or no format) and 76 have no resources. 114 of the rated datasets are provisional: an archive with unknown content could raise their level. 631 datasets reach 3 stars only through the DataStore of the portal, which serves as JSON the records of files uploaded in a vendor-specific format.
 
 | Proposed score | Datasets | Share |
 | --- | ---: | ---: |
