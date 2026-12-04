@@ -16,8 +16,62 @@ with Pyodide, so the scores are those of `scripts/04_metadata_checks.py`.
   Words are searched for in the catalogue (see [Search and recent checks](#search-and-recent-checks)).
 - `browser.py` receives the reply as text and returns the HTML of the result and the reports.
 - `pages.py` and `icons.py` produce all HTML. Every text comes from `aiready/locales`.
+- `features.json` turns the second opinion on or off for the whole site (see
+  [Switch of the second opinion](#switch-of-the-second-opinion)).
 - The site sets no cookies and keeps no history of checks on the server. The ten latest checks of
   a visitor are kept only in the storage of the browser of that visitor (see below).
+
+## Switch of the second opinion
+
+`features.json` is the one place where the second opinion of a model (see
+[Second opinion of a model](#second-opinion-of-a-model)) is turned on or off:
+
+```json
+{
+  "second_opinion": false
+}
+```
+
+`build.py` reads the file for the pages, `npx wrangler deploy` packs it into the Worker
+(`worker.js`), and `preview.py` reads it for the local preview. `features.py` reads the file and
+stops the build when a switch is missing or unknown, or is not `true` or `false`.
+
+With the switch off, as in the version of the tool that accompanies the study (decided on
+2 December 2026, see `DECISIONS.md`):
+
+- No page names the second opinion, the model or a key for it, in either language. The menu has
+  four pages, the home page has no link to the second opinion, a result has two tabs (Checks and
+  Checklist), the guide has no section on it, the page of the criteria has no note on it, and a
+  recent check carries no mark of it.
+- `/second-opinion/` and `/en/second-opinion/` are not built, so they answer with the page of an
+  unknown address.
+- The terms leave out the section of the second opinion. Their sections on the data and on the
+  recent checks take a text without it (keys `terms.data.text_without_opinion` and
+  `terms.storage.text_without_opinion`), and they are version 4 (`terms.updated_without_opinion`).
+- The home page gives the script no address of the two relays of the second opinion
+  (`data-reading`, `data-fields`). The script passes the position to the Python of the browser,
+  which draws every result without the tab, and a check that the browser kept while the second
+  opinion was offered opens without its tab, its panel and its reading. An older address that
+  names the tab after the # (`#second-opinion`) loses the name, and the result opens at its first
+  tab.
+- `/api/reading` and `/api/fields` answer 404 to every method and call neither the model nor the
+  portal.
+
+With the switch on, the second opinion is offered as in version 1.6.1: five pages, three tabs,
+the section of the terms (version 3) and the two relays. The code of the second opinion stays in
+the repository in both positions: `aiready/jev.py`, `aiready/second_reading.py`,
+`functions/api/reading.js`, `functions/api/fields.js`, the texts of both languages and their
+tests. `tests/test_second_opinion_switch.py`, `tests/test_web_build.py` and
+`tests/js/site_worker.test.mjs` check both positions.
+
+To turn the second opinion on again:
+
+1. Read the terms of version 3 again (keys `terms.*` in `aiready/locales`), since they say what
+   is sent to the model, and give them a new version if anything in them changes.
+2. Set `"second_opinion": true` in `features.json`, write the change in `DECISIONS.md` and raise
+   the version in `release.py`.
+3. Run the tests, commit and push. Cloudflare builds and publishes the site with the second
+   opinion, and the last line of the build says `second opinion on`.
 
 ## Search and recent checks
 
@@ -30,8 +84,8 @@ The field of the home page takes an address, the name of a dataset or words.
 - While the visitor types (3 characters or more, after a pause of 300 ms), up to 8 datasets are
   proposed under the field, which is a combobox: the arrow keys move through the proposals, Enter
   checks the chosen one and Escape closes them. Enter without a proposal lists up to 20 datasets at
-  `?search=<words>`, and every dataset of the list leads to its check. Words sent from the form of
-  the page of the second opinion become a search too, and its datasets open at that tab.
+  `?search=<words>`, and every dataset of the list leads to its check. While the second opinion is
+  on, words sent from the form of its page become a search too, and the datasets open at its tab.
 - `assets/search.js` decides what is words and what names a dataset, and reads the reply of the
   relay; `assets/recent.js` keeps the recent checks. Both touch no page and are tested with Node.
 - After a check the page keeps, in `localStorage` under the key `datagovgr-ai-readiness.recent`, the
@@ -56,21 +110,23 @@ The field of the home page takes an address, the name of a dataset or words.
 
 The site has five pages in each language: the check (`/`), the second opinion
 (`/second-opinion/`), the guide (`/guide/`), the criteria (`/criteria/`) and the terms
-(`/terms/`). The English pages stand under `/en/`.
+(`/terms/`). The English pages stand under `/en/`. With the second opinion off, its page is not
+built.
 
 A result is shown on the page of the check. Its head names the dataset and shows the nine checks
-at a glance. Under the head a bar holds three tabs and the menu of the report files, and stays at
-the top of the window while a panel is read.
+at a glance. Under the head a bar holds three tabs, or two with the second opinion off, and the
+menu of the report files, and stays at the top of the window while a panel is read.
 
 | Tab | Address ends in | Holds |
 | --- | --- | --- |
 | Checks | `#checks` | what to correct first, and the nine checks |
-| AI second opinion | `#second-opinion` | the offer of a second opinion, and its answer |
+| AI second opinion | `#second-opinion` | the offer of a second opinion, and its answer; only while it is on |
 | Checklist | `#checklist` | the fourteen criteria that need the files or human judgement |
 
 The address of the page keeps the dataset and the open tab, so a link opens the same view. The
-form of the page of the second opinion leads to a result with that tab open. On paper all three
-panels are printed.
+form of the page of the second opinion leads to a result with that tab open. On paper every
+panel is printed. An address that names the tab of the second opinion while it is off opens the
+first tab.
 
 ## Codes of the criteria
 
@@ -102,9 +158,9 @@ has arrived.
 
 ## Second opinion of a model
 
-In the tab of the second opinion a visitor may ask Jev, a model of TypeSafe AI, to read the
-description of the dataset (`DECISIONS.md` #54). The reading is optional and needs a key of the
-visitor. It gives no score and changes none.
+While the switch of `features.json` is on, a visitor may ask Jev, a model of TypeSafe AI, in the
+tab of the second opinion, to read the description of the dataset (`DECISIONS.md` #54). The
+reading is optional and needs a key of the visitor. It gives no score and changes none.
 
 - `aiready/jev.py` holds the statements and the question of choice on the category of high-value
   data, selects the texts that are sent (the title, the description and the descriptions of the
@@ -136,9 +192,11 @@ visitor. It gives no score and changes none.
 | File | Purpose |
 | --- | --- |
 | `build.py` | builds the site into `web/dist` |
-| `preview.py` | builds the site and serves it on this computer, the three relays included |
+| `preview.py` | builds the site and serves it on this computer, the three relays included; the two of the second opinion answer 404 while it is off |
 | `pages.py` | HTML of the home page, the result with its tabs, the page of the second opinion, the guide, the page of the criteria and the terms; in the head of every page the tags of a shared link (Open Graph), and in the footer and under every result a link that opens an issue about a mistake on GitHub, with the page, the dataset and the version already written |
 | `release.py` | version of the page and its day, as the footer shows them |
+| `features.json` | the switch of the second opinion: `true` offers it, `false` leaves it out of the whole site |
+| `features.py` | reads `features.json` for the build and the preview, and stops at a mistake in it |
 | `icons.py` | status icons, line icons and the mark of the tool (a gauge of readiness) as inline SVG, and the SVG icon of the browser tab |
 | `icon_images.py` | PNG and ICO copies of the mark, written with the standard library: `favicon.ico` (16 and 32 px) for browsers without SVG icons and `apple-touch-icon.png` (180 px) for the home screen of phones, both at the root of the site, and `assets/social-preview.png` (1200 by 630 px), the picture that social networks show for a shared link |
 | `browser.py` | entry points that the page calls inside the browser |
@@ -148,7 +206,7 @@ visitor. It gives no score and changes none.
 | `functions/api/record.js` | relay to the catalogue: the record of one dataset, or the datasets found for words |
 | `functions/api/reading.js` | relay to the model of the second opinion |
 | `functions/api/fields.js` | relay to the structure of the tables in the DataStore of the portal |
-| `worker.js` | entry of the site on Cloudflare Workers: the three relays, and the files of the build for every other address |
+| `worker.js` | entry of the site on Cloudflare Workers: the relays, those of the second opinion only while `features.json` turns it on, and the files of the build for every other address |
 | `wrangler.jsonc` | settings of the Worker: its name, the folder of the build, the entry, and no logs |
 
 ## Commands
@@ -190,7 +248,9 @@ Every push to the production branch builds and publishes the site, as long as th
 application of Cloudflare has access to the repository. A build can also be started by hand with
 a Deploy Hook of the Worker; the address of a hook is a secret and is kept out of the repository.
 Two build variables change the build: `SITE_PUBLIC=1` lets search engines list the site (the
-default asks them not to), and `DATAGOVGR_BASE_URL` sets another address for the portal.
+default asks them not to), and `DATAGOVGR_BASE_URL` sets another address for the portal. The
+switch of the second opinion is not a build variable: it is the file `features.json` of the
+repository, so that the repository alone shows which version of the site it builds.
 
 The Worker keeps no logs and no traces (`observability` in `wrangler.jsonc`), because a request
 of the second reading carries the key of a visitor in its body.
@@ -208,8 +268,8 @@ of the second reading carries the key of a visitor in its body.
 Pyodide and the two libraries are fetched at build time and are not part of the repository.
 
 The page calls two outside services, and only when a visitor asks: the catalogue of data.gov.gr
-for the metadata of a dataset, and the model Jev of TypeSafe AI (api.typesafe.ai) for a second
-reading.
+for the metadata of a dataset, and, while the second opinion is on, the model Jev of TypeSafe AI
+(api.typesafe.ai) for a second reading.
 
 ## Limits
 

@@ -6,13 +6,17 @@
    of each dataset found. The ten latest checks are kept in the storage of this browser and nowhere else,
    so that they open again as they were, without the contact details that the metadata name; the key of
    the model is never kept. Nothing is sent anywhere but to the portal and the relay of the site, and the
-   texts of the description and the key go to the model only when the visitor asks for the second opinion.
-   A result has three tabs; the address of the page keeps the name of the open tab after the #. */
+   texts of the description and the key go to the model only when the visitor asks for the second opinion,
+   which the page offers only while the switch of web/features.json turns it on. A result has three tabs,
+   or two without the second opinion; the address of the page keeps the name of the open tab after the #,
+   and without the second opinion an older address that names its tab loses the name. */
 
 import { STORAGE_KEY, changedCheck, readChecks, withCheck, withoutCheck, writeChecks } from "./recent.js";
 import { RESULTS, SUGGESTIONS, foundDatasets, namesDataset, searchAddress, wantsSuggestions } from "./search.js";
 
 const settings = document.body.dataset;
+/* The build writes the address of the relay of the second reading only while the second opinion is offered. */
+const SECOND_OPINION = Boolean(settings.reading);
 const region = document.getElementById("result");
 const form = document.getElementById("check-form");
 const field = document.getElementById("dataset-address");
@@ -30,6 +34,9 @@ const KEY_SHAPE = /^[\x21-\x7e]{8,300}$/;   // a key as the relay of the site ac
 const EXCEL_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 const TEXT_TYPES = { md: "text/markdown;charset=utf-8", json: "application/json" };
 const OPINION_TAB = "second-opinion";
+/* Parts of a result that belong to the second opinion: its tab, its panel and the link to it at the end of the
+   first panel. A check kept while the second opinion was offered still holds them. */
+const OPINION_PARTS = `a[href="#${OPINION_TAB}"], #panel-${OPINION_TAB}`;
 const TAB_KEYS = { ArrowRight: 1, ArrowLeft: -1, Home: "first", End: "last" };
 const SUGGESTION_DELAY = 300;   // milliseconds of quiet typing before the catalogue is asked for suggestions
 const HOME_PATHS = { el: "/", en: "/en/" };
@@ -151,12 +158,13 @@ async function assessedChecks(state) {
   const checks = await loadedEngine();
   if (state.example && !state.assessed) {
     const record = await fetched(settings.exampleRecord);
-    checks.browser.assess_example(await record.text(), settings.language, settings.exampleDate);
+    checks.browser.assess_example(await record.text(), settings.language, settings.exampleDate, SECOND_OPINION);
     state.assessed = true;
   }
   if (state.stored && !state.assessed) {
     const kept = state.stored;
-    const answer = JSON.parse(checks.browser.assess_reply(kept.reply, kept.value || kept.name, kept.language, kept.day || today()));
+    const answer = JSON.parse(checks.browser.assess_reply(kept.reply, kept.value || kept.name, kept.language,
+      kept.day || today(), SECOND_OPINION));
     if (!answer.ok) {
       throw new Error("kept check");
     }
@@ -251,8 +259,18 @@ function chooseTab(name, writeAddress = true) {
   return true;
 }
 
+/* An address written while the second opinion was offered may still name its tab after the #. Without the
+   second opinion the name leaves the address, without a new entry in the history, and a result opens at its
+   first tab. */
+function forgetOpinionTab() {
+  if (!SECOND_OPINION && location.hash === `#${OPINION_TAB}`) {
+    history.replaceState(null, "", `${location.pathname}${location.search}`);
+  }
+}
+
 /* Follows the part of the address after the #: the name of a tab, or a place inside the panel of a tab. */
 function showHash() {
+  forgetOpinionTab();
   if (!shown) {
     return;
   }
@@ -362,7 +380,10 @@ function showRecent() {
       facts.push(texts.summary.replace("{met}", shownNumber(counts.met)).replace("{total}", shownNumber(counts.total)));
     }
     item.querySelector(".recent-meta").textContent = facts.join(" · ");
-    item.querySelector(".recent-badge").hidden = !(kept.reading && typeof kept.reading.html === "string");
+    const badge = item.querySelector(".recent-badge");
+    if (badge) {
+      badge.hidden = !(kept.reading && typeof kept.reading.html === "string");
+    }
     const remove = item.querySelector(".recent-remove");
     remove.dataset.recentRemove = kept.name;
     remove.setAttribute("aria-label", texts.remove.replace("{title}", kept.title));
@@ -408,13 +429,17 @@ function keepTicks() {
 }
 
 /* A kept check as it was first shown: the result, the second reading when there was one and the ticks of the
-   checklist, under a bar with the time of the check and the way to check the dataset again now. */
+   checklist, under a bar with the time of the check and the way to check the dataset again now. Without the
+   second opinion, a check kept while it was offered is shown without its parts and without its reading. */
 function showStored(kept) {
   latestRun += 1;
   shown = { example: false, assessed: false, name: kept.name, stored: kept };
   document.body.dataset.view = "result";
   announceArrivals(false);
   region.innerHTML = kept.html;
+  if (!SECOND_OPINION) {
+    region.querySelectorAll(OPINION_PARTS).forEach((part) => part.remove());
+  }
   const bar = template("stored-bar").firstElementChild;
   const made = new Date(kept.time);
   const text = bar.querySelector(".stored-text");
@@ -611,7 +636,7 @@ async function check(text) {
     }
     failure = "error-engine";
     const day = today();
-    const answer = JSON.parse(checks.browser.assess_reply(reply, identity.value, settings.language, day));
+    const answer = JSON.parse(checks.browser.assess_reply(reply, identity.value, settings.language, day, SECOND_OPINION));
     if (answer.ok) {
       shown = { example: false, assessed: true, name: answer.name };
       showResult(answer.html, answer.title);
@@ -1031,6 +1056,7 @@ if (form && region) {
       showAddress();
     }
   });
+  forgetOpinionTab();
   showRecent();
   showAddress();
 }

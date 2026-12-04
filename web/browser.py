@@ -136,19 +136,21 @@ def kept_reply(record: dict) -> str:
                       ensure_ascii=False)
 
 
-def result(record: dict, source: Source, language: str, example: bool) -> str:
+def result(record: dict, source: Source, language: str, example: bool, second_opinion: bool = True) -> str:
     assessment, model, texts = explained(record, source, language)
     _last.update(assessment=assessment, language=language, record=record)
     met = sum(STATUS_KEYS[check.status] == "met" for check in model.checks)
-    shown = {"ok": True, "name": model.name, "title": model.title, "html": pages.result_html(model, texts, example=example),
+    html = pages.result_html(model, texts, example=example, second_opinion=second_opinion)
+    shown = {"ok": True, "name": model.name, "title": model.title, "html": html,
              "counts": {"met": met, "total": len(model.checks)}}
     if not example:
         shown["kept"] = kept_reply(record)
     return json.dumps(shown, ensure_ascii=False)
 
 
-def assess_reply(reply_text: str, requested: str, language: str, today: str) -> str:
-    """Result for the reply of the catalogue action package_search, read on the given day (ISO date)."""
+def assess_reply(reply_text: str, requested: str, language: str, today: str, second_opinion: bool = True) -> str:
+    """Result for the reply of the catalogue action package_search, read on the given day (ISO date). The page
+    passes whether the second opinion is offered, so that the result has its tab only then."""
     try:
         record = dataset_in_records(records_in_reply(json.loads(reply_text)), requested)
     except DatasetNotFound:
@@ -159,12 +161,13 @@ def assess_reply(reply_text: str, requested: str, language: str, today: str) -> 
     except ValueError:
         return refusal("portal", language)
     source = Source("portal", f"{PORTAL_ADDRESS}, read on {today}", date.fromisoformat(today))
-    return result(record, source, language, example=False)
+    return result(record, source, language, example=False, second_opinion=second_opinion)
 
 
-def assess_example(record_text: str, language: str, snapshot_date: str) -> str:
+def assess_example(record_text: str, language: str, snapshot_date: str, second_opinion: bool = True) -> str:
     """Result for the example record, as it stood in the catalogue snapshot of the given day."""
-    return result(json.loads(record_text), example_source(snapshot_date), language, example=True)
+    return result(json.loads(record_text), example_source(snapshot_date), language, example=True,
+                  second_opinion=second_opinion)
 
 
 def field_request() -> str:

@@ -1,9 +1,12 @@
 """Local preview of the public site.
 
-Builds the site and serves it on this computer with the headers of the public site. The two
+Builds the site and serves it on this computer with the headers of the public site. The
 relays that the Worker of the site runs from web/functions/api are answered here by the same
 rules, so that the page behaves as it does when it is published: record.js asks the catalogue
-of the portal for one dataset, reading.js passes a request of the second reading to the model.
+of the portal for one dataset, fields.js asks it for the columns of the tables of a dataset and
+reading.js passes a request of the second reading to the model. As on the published site, the
+last two answer 404 and call nobody while the switch of web/features.json keeps the second
+opinion off.
 
 Usage:
     python web/preview.py
@@ -34,6 +37,7 @@ from aiready import jev  # noqa: E402
 from aiready.identifier import NAME_PATTERN, UUID_PATTERN  # noqa: E402
 from aiready.portal import USER_AGENT  # noqa: E402
 from web import build  # noqa: E402
+from web.features import load_features  # noqa: E402
 
 DEFAULT_PORT = 8788
 RELAY_TIMEOUT_SECONDS = 20
@@ -221,19 +225,22 @@ def sent_by_the_page(body: bytes) -> tuple[str, dict] | None:
 
 
 class PreviewHandler(SimpleHTTPRequestHandler):
-    """Serves the files of the site and answers the three relays."""
+    """Serves the files of the site and answers the three relays; the two of the second opinion only while it is on."""
 
     extensions_map = {**SimpleHTTPRequestHandler.extensions_map, **FILE_TYPES}
 
-    def __init__(self, *arguments, site: Path, portal: str, model: str, **options):
+    def __init__(self, *arguments, site: Path, portal: str, model: str, second_opinion: bool, **options):
         self.site = site
         self.portal = portal
         self.model = model
+        self.closed_paths = () if second_opinion else (build.FIELDS_PATH, build.READING_PATH)
         super().__init__(*arguments, directory=str(site), **options)
 
     def do_GET(self):
         parts = urlsplit(self.path)
-        if parts.path == build.PROXY_PATH:
+        if parts.path in self.closed_paths:
+            self.answer_absent()
+        elif parts.path == build.PROXY_PATH:
             self.relay(parse_qs(parts.query))
         elif parts.path == build.FIELDS_PATH:
             self.relay_fields(parse_qs(parts.query))
@@ -244,7 +251,9 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         body = self.sent_body()
-        if urlsplit(self.path).path == build.READING_PATH:
+        if urlsplit(self.path).path in self.closed_paths:
+            self.answer_absent()
+        elif urlsplit(self.path).path == build.READING_PATH:
             self.relay_reading(body)
         else:
             self.refuse_method("GET")
@@ -282,6 +291,12 @@ class PreviewHandler(SimpleHTTPRequestHandler):
         except ValueError:
             return b""
         return self.rfile.read(length) if 0 < length <= MAX_BODY_BYTES else b""
+
+    def answer_absent(self) -> None:
+        """Answer of a relay that is turned off: not found, with nothing in it."""
+        self.send_response(404)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def refuse_method(self, allowed: str) -> None:
         self.send_response(405)
@@ -381,11 +396,14 @@ class PreviewHandler(SimpleHTTPRequestHandler):
 
 
 def preview_server(site: Path, port: int = DEFAULT_PORT, portal: str | None = None,
-                   model: str | None = None) -> ThreadingHTTPServer:
-    """Server of the site on this computer only; port 0 picks a free port."""
+                   model: str | None = None, second_opinion: bool | None = None) -> ThreadingHTTPServer:
+    """Server of the site on this computer only; port 0 picks a free port. Without a position for the second
+    opinion, the switch of web/features.json decides, as for the published site."""
     portal = (portal or os.environ.get(build.PORTAL_VARIABLE) or build.DEFAULT_PORTAL).rstrip("/")
     model = model or os.environ.get(MODEL_VARIABLE) or jev.API_URL
-    handler = functools.partial(PreviewHandler, site=site, portal=portal, model=model)
+    if second_opinion is None:
+        second_opinion = load_features()["second_opinion"]
+    handler = functools.partial(PreviewHandler, site=site, portal=portal, model=model, second_opinion=second_opinion)
     return ThreadingHTTPServer(("127.0.0.1", port), handler)
 
 
@@ -395,7 +413,7 @@ def main(argv: list[str] | None = None) -> int:
     arguments = parser.parse_args(argv)
     try:
         site = build.build_site()
-    except RuntimeError as error:
+    except (RuntimeError, ValueError) as error:
         print(f"Build failed: {error}", file=sys.stderr)
         return 1
     server = preview_server(site, arguments.port)

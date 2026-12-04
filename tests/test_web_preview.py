@@ -56,7 +56,7 @@ class PreviewTest(unittest.TestCase):
                    "q=τροχαία ατυχήματα": (200, SEARCH_REPLY)}
         cls.portal = cls.enterClassContext(FakePortal(replies))
         cls.model, model_address = cls.enterClassContext(model_stub())
-        cls.server = preview.preview_server(site, port=0, portal=cls.portal.url, model=model_address)
+        cls.server = preview.preview_server(site, port=0, portal=cls.portal.url, model=model_address, second_opinion=True)
         cls.addClassCleanup(cls.server.server_close)
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
         cls.addClassCleanup(cls.server.shutdown)

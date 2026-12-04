@@ -18,7 +18,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from aiready.texts import load_texts
-from web import build, icon_images, icons, release
+from test_second_opinion_switch import SECOND_OPINION_MARKS
+from web import build, features, icon_images, icons, release
 
 ENGINE_TEXT = "engine file "
 PAGES = (("index.html", "el"), ("second-opinion/index.html", "el"), ("guide/index.html", "el"),
@@ -82,7 +83,7 @@ class BuildTest(unittest.TestCase):
                          for package in ("openpyxl", "et_xmlfile")),
         )
         cls.cache = cls.base / "cache"
-        cls.site = build.build_site(cls.base / "dist", cls.cache, cls.downloads)
+        cls.site = build.build_site(cls.base / "dist", cls.cache, cls.downloads, second_opinion=True)
 
     @classmethod
     def tearDownClass(cls):
@@ -159,6 +160,21 @@ class BuildTest(unittest.TestCase):
         self.assertIn("X-Robots-Tag: noindex", headers)
         self.assertIn(f"/engine/{build.ENGINE_VERSION}/*", headers)
         self.assertIn('<meta name="robots" content="noindex">', self.text_of("index.html"))
+
+    def test_closed_switch_leaves_the_second_opinion_out_of_every_page_of_the_site(self):
+        site = build.build_site(self.base / "dist-closed", self.cache, self.downloads, second_opinion=False)
+        written = sorted(site.rglob("*.html"))
+        self.assertEqual(len(written), len(PAGES) - 2)
+        for page in written:
+            with self.subTest(page=page.relative_to(site).as_posix()):
+                self.assertEqual(SECOND_OPINION_MARKS.findall(page.read_text(encoding="utf-8")), [])
+        self.assertFalse((site / "second-opinion").exists())
+        self.assertFalse((site / "en" / "second-opinion").exists())
+        self.assertEqual(self.text_of("_headers", site), self.text_of("_headers"))
+
+    def test_build_without_a_position_follows_the_switch_file(self):
+        site = build.build_site(self.base / "dist-default", self.cache, self.downloads)
+        self.assertEqual((site / "second-opinion" / "index.html").is_file(), features.load_features()["second_opinion"])
 
     def test_second_build_reads_the_cache(self):
         before = len(CountingHandler.requests)

@@ -48,6 +48,7 @@ KEY_STEPS = (1, 2, 3, 4)
 SCORE_STATUSES = ((2, "met"), (1, "partly"), (0, "not_met"))     # each score with the status that shows it in a result
 KIND_KEYS = {"by rule": "by_rule", "proposal": "proposal", "files": "files", "judgement": "judgement"}
 TERMS_SECTIONS = ("what", "result", "use", "data", "storage", "reading", "personal", "licences", "liability", "contact")
+TERMS_WITHOUT_OPINION = ("data", "storage")      # sections of the terms that name the second opinion in a sentence
 DISPLAY_LOCALES = {"el": "el-GR", "en": "en-GB"}   # how the script of the page writes dates and numbers
 GLOSSARY = ("metadata", "format", "licence", "hvd")
 EFFORT_CLASSES = {"Low": "low", "Medium": "medium", "High": "high"}
@@ -150,10 +151,11 @@ def text_with_link(texts: Texts, key: str, link: str, **values) -> str:
 
 
 def document_html(page: str, texts: Texts, main: str, *, assets_version: str = "", indexing: bool = False,
-                  settings: dict[str, str] | None = None) -> str:
+                  settings: dict[str, str] | None = None, second_opinion: bool = True) -> str:
     """Whole document of a page: head, header, the main part and the footer.
 
-    The settings become data attributes of the body, where the script of the page reads them.
+    The settings become data attributes of the body, where the script of the page reads them. Without the second
+    opinion the menu of the header leaves out its page.
     """
     name = texts.text("app.name")
     title = f"{texts.text(PAGE_TITLES[page])} | {name}" if page in PAGE_TITLES else name
@@ -179,17 +181,28 @@ def document_html(page: str, texts: Texts, main: str, *, assets_version: str = "
         f'<link rel="stylesheet" href="/assets/style.css{version}">\n'
         f'<script type="module" src="/assets/app.js{version}"></script>\n</head>\n'
         f'<body{attributes}>\n<a class="skip-link" href="#main">{escape(texts.text("nav.skip"))}</a>\n'
-        f'{header_html(texts, page)}\n<main id="main">{main}</main>\n{footer_html(texts, address)}\n'
+        f'{header_html(texts, page, second_opinion)}\n<main id="main">{main}</main>\n{footer_html(texts, address)}\n'
         f'</body>\n</html>\n'
     )
 
 
-def header_html(texts: Texts, page: str) -> str:
+def menu_pages(second_opinion: bool) -> tuple[tuple[str, str], ...]:
+    """Pages of the menu with the key of their name; the page of the second opinion only while it is offered."""
+    return tuple(entry for entry in NAVIGATION if second_opinion or entry[0] != OPINION_PAGE)
+
+
+def result_tabs(second_opinion: bool) -> tuple[tuple[str, str], ...]:
+    """Tabs of a result with the key of their name; the tab of the second opinion only while it is offered."""
+    return tuple(entry for entry in TABS if second_opinion or entry[0] != OPINION_TAB)
+
+
+def header_html(texts: Texts, page: str, second_opinion: bool = True) -> str:
     """Name of the tool, the pages of the site and the switch between the languages.
 
     The link of the second opinion carries a mark: on a page that shows a result, the script of the page
     opens the tab of the second opinion instead of leaving the result. A link that the footer repeats
     carries a class, so that the stylesheet can leave it out of the header where the header is narrow.
+    Without the second opinion the menu has no link to its page.
     """
     language = texts.language
     linked_page = "home" if page == MISSING_PAGE else page
@@ -209,7 +222,7 @@ def header_html(texts: Texts, page: str) -> str:
         f'<header class="site-header"><div class="wrap site-header-inner">'
         f'<a class="brand" href="{page_path("home", language)}">{mark_icon()}<span>{escape(texts.text("app.name"))}</span></a>'
         f'<nav class="site-nav" aria-label="{escape(texts.text("nav.pages"))}">'
-        f'{"".join(page_link(target, key) for target, key in NAVIGATION)}</nav>'
+        f'{"".join(page_link(target, key) for target, key in menu_pages(second_opinion))}</nav>'
         f'<div class="language" role="group" aria-label="{escape(texts.text("nav.language"))}">'
         f'{"".join(language_link(other) for other in LANGUAGES)}</div></div></header>'
     )
@@ -339,13 +352,14 @@ def recent_html(texts: Texts) -> str:
     )
 
 
-def recent_item_html(texts: Texts) -> str:
-    """Template of one recent check: the link that opens it as it was, and the button that removes it."""
+def recent_item_html(texts: Texts, second_opinion: bool = True) -> str:
+    """Template of one recent check: the link that opens it as it was, and the button that removes it. While the
+    second opinion is offered, the link carries a mark that the script shows for a check kept with one."""
+    badge = (f'<span class="recent-badge" hidden><span aria-hidden="true">{escape(texts.text("recent.badge"))}</span>'
+             f'<span class="visually-hidden">{escape(texts.text("recent.reading"))}</span></span>' if second_opinion else "")
     return (
         f'<li class="recent-item"><a class="recent-open" data-goto href=""><span class="recent-title"></span>'
-        f'<span class="recent-meta"></span><span class="recent-badge" hidden>'
-        f'<span aria-hidden="true">{escape(texts.text("recent.badge"))}</span>'
-        f'<span class="visually-hidden">{escape(texts.text("recent.reading"))}</span></span></a>'
+        f'<span class="recent-meta"></span>{badge}</a>'
         f'<button type="button" class="recent-remove" data-recent-remove="" aria-label="">{line_icon("x")}</button></li>'
     )
 
@@ -393,17 +407,18 @@ def legend_html(texts: Texts) -> str:
     return f'<div class="legend"><h2>{escape(texts.text("legend.title"))}</h2>{rows}</div>'
 
 
-def home_main_html(texts: Texts, example: PageModel) -> str:
-    """Form of the check, the place of the result, and what the tool does and does not do."""
+def home_main_html(texts: Texts, example: PageModel, second_opinion: bool = True) -> str:
+    """Form of the check, the place of the result, and what the tool does and does not do; under the form, while
+    the second opinion is offered, a link to its page."""
     notes = "".join(f"<li>{escape(texts.text(f'know.{number}'))}</li>" for number in STEPS)
+    opinion = (f'<p class="opinion-prompt"><a href="{page_path(OPINION_PAGE, texts.language)}">{line_icon("text-search")}'
+               f'<span>{escape(texts.text("home.opinion"))}</span></a></p>' if second_opinion else "")
     return (
         f'<section class="hero"><div class="wrap hero-inner"><div class="hero-copy">'
         f'<h1>{escape(texts.text("home.title"))}</h1><p class="lead">{escape(texts.text("home.lead"))}</p>'
         f"{check_form_html(texts, suggestions=True)}"
         f'<p class="example-prompt">{escape(texts.text("form.example_prompt"))} '
-        f'<a href="?example=1" data-example>{escape(texts.text("form.example"))}</a></p>'
-        f'<p class="opinion-prompt"><a href="{page_path(OPINION_PAGE, texts.language)}">{line_icon("text-search")}'
-        f'<span>{escape(texts.text("home.opinion"))}</span></a></p></div>'
+        f'<a href="?example=1" data-example>{escape(texts.text("form.example"))}</a></p>{opinion}</div>'
         f'<div class="hero-side">{preview_html(example, texts)}{recent_html(texts)}</div></div></section>'
         f'<div class="wrap"><div id="result" class="result-region" aria-live="polite"></div></div>'
         f'<section class="how"><div class="wrap"><h2>{escape(texts.text("how.title"))}</h2>{steps_html(texts)}</div></section>'
@@ -431,16 +446,17 @@ def tab_counts(model: PageModel) -> dict[str, int]:
     return {"checks": len(model.checks), "checklist": len(model.checklist_files) + len(model.checklist_judgement)}
 
 
-def tabs_html(model: PageModel, texts: Texts) -> str:
-    """Bar under the head of a result: the three tabs and, next to them, the menu of the files of the report.
+def tabs_html(model: PageModel, texts: Texts, second_opinion: bool = True) -> str:
+    """Bar under the head of a result: the tabs and, next to them, the menu of the files of the report.
 
     The first tab is the open one. The script of the page opens the others and keeps the address of the
     page in step with the open tab. The link of a tab names the tab and not its panel: no part of the page
     carries that name, so the browser does not move the page by itself and the script alone shows the panel.
+    The tab of the second opinion stands between the other two while the second opinion is offered.
     """
     counts = tab_counts(model)
     tabs = []
-    for position, (name, key) in enumerate(TABS):
+    for position, (name, key) in enumerate(result_tabs(second_opinion)):
         selected = position == 0
         icon = line_icon("text-search") if name == OPINION_TAB else ""
         count = f'<span class="tab-count">{counts[name]}</span>' if name in counts else ""
@@ -471,9 +487,10 @@ def panel_next_html(model: PageModel, texts: Texts, names: tuple[str, ...]) -> s
     return f'<nav class="panel-next" aria-label="{escape(texts.text("tabs.next"))}">{links}</nav>'
 
 
-def result_html(model: PageModel, texts: Texts, example: bool = False) -> str:
+def result_html(model: PageModel, texts: Texts, example: bool = False, second_opinion: bool = True) -> str:
     """Whole result of one dataset: the head with the summary and the nine checks at a glance, the tabs, and
-    one panel per tab: the priorities with the checks, the second opinion of a model, and the checklist."""
+    one panel per tab: the priorities with the checks, the second opinion of a model while it is offered, and
+    the checklist."""
     facts = [("calendar-days", model.source_sentence), ("badge-check", model.marking_sentence)]
     if example:
         facts.append(("info", texts.text("result.example_note")))
@@ -487,15 +504,17 @@ def result_html(model: PageModel, texts: Texts, example: bool = False) -> str:
         f'<a class="button button--ghost" href="{escape(model.url)}" {NEW_TAB}>{escape(texts.text("result.open"))}'
         f'{line_icon("external-link")}</a></div>{index_html(model, texts)}</header>'
     )
+    tabs = result_tabs(second_opinion)
+    after_checks = tuple(name for name, _ in tabs[1:])
     panels = {
         "checks": f'<p class="group-note">{escape(model.group_note)}</p>{fixes_html(model, texts)}'
-                  f'{checks_html(model, texts)}{panel_next_html(model, texts, (OPINION_TAB, "checklist"))}',
+                  f'{checks_html(model, texts)}{panel_next_html(model, texts, after_checks)}',
         OPINION_TAB: f'{reading_section_html(texts)}{panel_next_html(model, texts, ("checklist",))}',
         "checklist": checklist_html(model, texts),
     }
     return (
-        f'<article class="result" data-dataset="{escape(model.name)}">{head}{tabs_html(model, texts)}'
-        + "".join(panel_html(name, panels[name], shown=position == 0) for position, (name, _) in enumerate(TABS))
+        f'<article class="result" data-dataset="{escape(model.name)}">{head}{tabs_html(model, texts, second_opinion)}'
+        + "".join(panel_html(name, panels[name], shown=position == 0) for position, (name, _) in enumerate(tabs))
         + f'<p class="result-disclaimer">{escape(texts.text("result.disclaimer"))} '
         f"{result_report_html(model, texts)}</p></article>"
     )
@@ -848,7 +867,9 @@ def opinion_main_html(texts: Texts) -> str:
     )
 
 
-def guide_main_html(texts: Texts) -> str:
+def guide_main_html(texts: Texts, second_opinion: bool = True) -> str:
+    """Page of the guide: the steps, how a result is read, the second opinion while it is offered, what comes after
+    a check, the limits of the tool and the words it uses."""
     def paragraph(key: str, **values) -> str:
         return f"<p>{escape(texts.text(key, **values))}</p>"
 
@@ -861,6 +882,11 @@ def guide_main_html(texts: Texts) -> str:
         f'{escape(texts.text(f"legend.{status}"))}</span></p>'
         for status in LEGEND_STATUSES
     )
+    reading = ""
+    if second_opinion:
+        reading = (f'{heading("guide.reading.title")}'
+                   f'{paragraph("guide.reading.text", likely=figure_of(jev.LIKELY, texts), unlikely=figure_of(jev.UNLIKELY, texts))}'
+                   f'{paragraph("guide.reading.trial")}')
     return (
         f'<article class="wrap article"><h1>{escape(texts.text("guide.title"))}</h1>'
         f'<p class="lead">{escape(texts.text("guide.intro"))}</p>'
@@ -869,19 +895,17 @@ def guide_main_html(texts: Texts) -> str:
         f'{paragraph("guide.read.kinds")}{paragraph("guide.read.core")}'
         f'{paragraph("guide.read.details", page=texts.quoted(texts.text("nav.criteria")))}'
         f'<p class="know-link"><a href="{page_path(CRITERIA_PAGE, texts.language)}">'
-        f'{escape(texts.text("guide.read.criteria_link"))}</a></p>'
-        f'{heading("guide.reading.title")}'
-        f'{paragraph("guide.reading.text", likely=figure_of(jev.LIKELY, texts), unlikely=figure_of(jev.UNLIKELY, texts))}'
-        f'{paragraph("guide.reading.trial")}'
+        f'{escape(texts.text("guide.read.criteria_link"))}</a></p>{reading}'
         f'{heading("guide.after.title")}{paragraph("guide.after.text")}'
         f'{heading("guide.limits.title")}{paragraph("guide.limits.text")}'
         f'{heading("guide.words.title")}<ul class="glossary">{words}</ul></article>'
     )
 
 
-def criterion_section_html(criterion: Criterion, texts: Texts) -> str:
+def criterion_section_html(criterion: Criterion, texts: Texts, second_opinion: bool = True) -> str:
     """One criterion on the page of the criteria, as a card: its code and names and how the application treats it,
-    then a closed box that opens on its question, the rule of every score and what the application does with it."""
+    then a closed box that opens on its question, the rule of every score and what the application does with it,
+    and, while the second opinion is offered, how many of its questions are on the criterion."""
     code = escape(criterion.id)
     kind = criterion_kind(criterion)
     badges = [f'<span class="badge badge--kind">{escape(texts.text(f"criteria.kind.{KIND_KEYS[kind]}"))}</span>']
@@ -904,7 +928,7 @@ def criterion_section_html(criterion: Criterion, texts: Texts) -> str:
         application = texts.text(f"criterion.{criterion.id}.how")
     asked = statement_counts().get(criterion.id, 0)
     opinion = ""
-    if asked:
+    if asked and second_opinion:
         opinion = (f'<p class="criterion-opinion">{line_icon("text-search")}<span>'
                    f'{escape(texts.counted("criteria.opinion", asked, n=asked))} '
                    f'<a href="{page_path(OPINION_PAGE, texts.language)}#how">{escape(texts.text("criteria.opinion_link"))}</a>'
@@ -924,7 +948,7 @@ def criterion_section_html(criterion: Criterion, texts: Texts) -> str:
     )
 
 
-def criteria_main_html(texts: Texts, criteria: dict[str, Criterion]) -> str:
+def criteria_main_html(texts: Texts, criteria: dict[str, Criterion], second_opinion: bool = True) -> str:
     """Page of the criteria: how a score is read, then the cards of the criteria in one grid per level, with a button
     that opens or closes them all once the script of the page runs."""
     kinds = {code: criterion_kind(criterion) for code, criterion in criteria.items()}
@@ -954,7 +978,8 @@ def criteria_main_html(texts: Texts, criteria: dict[str, Criterion]) -> str:
         heading = texts.text("criteria.level.range", level=texts.text(f"criteria.level.{level}"), first=members[0],
                              last=members[-1])
         levels.append(f'<h2 id="level-{escape(level)}">{escape(heading)}</h2><div class="criteria-grid">'
-                      + "".join(criterion_section_html(criteria[code], texts) for code in members) + "</div>")
+                      + "".join(criterion_section_html(criteria[code], texts, second_opinion) for code in members)
+                      + "</div>")
     return (
         f'<article class="wrap article criteria-page"><h1>{escape(texts.text("criteria.heading", count=len(criteria)))}</h1>'
         f'<p class="lead">{escape(texts.text("criteria.lead"))}</p>'
@@ -971,14 +996,20 @@ def criteria_main_html(texts: Texts, criteria: dict[str, Criterion]) -> str:
     )
 
 
-def terms_main_html(texts: Texts) -> str:
+def terms_main_html(texts: Texts, second_opinion: bool = True) -> str:
+    """Page of the terms. Without the second opinion its section is left out, the sections that name it in a sentence
+    take their text without it, and the line of the version names the version of these terms."""
+    def text_of(section: str) -> str:
+        reworded = not second_opinion and section in TERMS_WITHOUT_OPINION
+        return texts.text(f"terms.{section}.text_without_opinion" if reworded else f"terms.{section}.text")
+
     sections = "".join(
-        f'<h2 id="{section}">{escape(texts.text(f"terms.{section}.title"))}</h2>'
-        f'<p>{escape(texts.text(f"terms.{section}.text"))}</p>'
-        for section in TERMS_SECTIONS
+        f'<h2 id="{section}">{escape(texts.text(f"terms.{section}.title"))}</h2><p>{escape(text_of(section))}</p>'
+        for section in TERMS_SECTIONS if second_opinion or section != "reading"
     )
+    updated = texts.text("terms.updated" if second_opinion else "terms.updated_without_opinion")
     return (f'<article class="wrap article"><h1>{escape(texts.text("terms.title"))}</h1>'
-            f'<p class="article-note">{escape(texts.text("terms.updated"))}</p>{sections}</article>')
+            f'<p class="article-note">{escape(updated)}</p>{sections}</article>')
 
 
 def missing_main_html(texts: Texts) -> str:

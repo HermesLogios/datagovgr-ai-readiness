@@ -5,6 +5,9 @@ browser, and two things are fetched once and kept in web/.cache: the Python runt
 browser (Pyodide) and the library of the Excel report. Every fetched file is checked against
 its SHA-256 before it is used. The build needs only the standard library of Python.
 
+The switches of web/features.json decide which parts of the site are written: with the second
+opinion off, no page names it and its page is not written.
+
 Usage:
     python web/build.py
 
@@ -201,9 +204,10 @@ def write_page(path: Path, document: str) -> None:
     path.write_text(document, encoding="utf-8", newline="\n")
 
 
-def write_pages(output: Path, portal: str, indexing: bool, versions: dict[str, str]) -> None:
-    """Writes the home page, the page of the second opinion, the guide, the page of the criteria and the terms in
-    both languages, and the page of an unknown address."""
+def write_pages(output: Path, portal: str, indexing: bool, versions: dict[str, str], *, second_opinion: bool) -> None:
+    """Writes the home page, the page of the second opinion while it is offered, the guide, the page of the
+    criteria and the terms in both languages, and the page of an unknown address. Without the second opinion the
+    home page gives the script no address of its two relays, so that the script offers it nowhere."""
     from aiready.criteria import load_criteria
     from aiready.texts import DEFAULT_LANGUAGE, LANGUAGES, load_texts
     from web import browser, pages, release
@@ -214,7 +218,7 @@ def write_pages(output: Path, portal: str, indexing: bool, versions: dict[str, s
         texts = load_texts(language)
         _, example, _ = browser.explained(record, browser.example_source(EXAMPLE_DATE), language)
         templates = {
-            "example-result": pages.result_html(example, texts, example=True),
+            "example-result": pages.result_html(example, texts, example=True, second_opinion=second_opinion),
             "progress-preparing": pages.progress_html(texts, "form.preparing"),
             "progress-loading": pages.progress_html(texts, "form.loading"),
             "error-engine": pages.error_html(texts, "engine"),
@@ -223,14 +227,15 @@ def write_pages(output: Path, portal: str, indexing: bool, versions: dict[str, s
             "search-list": pages.search_list_html(texts),
             "search-item": pages.search_item_html(),
             "suggestion-item": pages.suggestion_item_html(),
-            "recent-item": pages.recent_item_html(texts),
+            "recent-item": pages.recent_item_html(texts, second_opinion),
             "stored-bar": pages.stored_bar_html(texts),
         }
-        home = pages.home_main_html(texts, example) + "".join(
+        home = pages.home_main_html(texts, example, second_opinion) + "".join(
             f'<template id="{name}">{content}</template>' for name, content in templates.items()
         )
+        relays = {"reading": READING_PATH, "fields": FIELDS_PATH} if second_opinion else {}
         settings = {
-            "language": language, "portal": portal, "proxy": PROXY_PATH, "reading": READING_PATH, "fields": FIELDS_PATH,
+            "language": language, "portal": portal, "proxy": PROXY_PATH, **relays,
             "version": release.VERSION, "locale": pages.DISPLAY_LOCALES[language],
             "engine": f"/engine/{ENGINE_VERSION}/",
             "checks": f"/engine/checks.zip?v={versions['checks']}",
@@ -238,31 +243,40 @@ def write_pages(output: Path, portal: str, indexing: bool, versions: dict[str, s
             "example-record": f"/example/{EXAMPLE_RECORD.name}",
             "example-date": EXAMPLE_DATE,
         }
-        mains = {"home": home, pages.OPINION_PAGE: pages.opinion_main_html(texts), "guide": pages.guide_main_html(texts),
-                 pages.CRITERIA_PAGE: pages.criteria_main_html(texts, criteria), "terms": pages.terms_main_html(texts)}
+        mains = {"home": home, pages.OPINION_PAGE: pages.opinion_main_html(texts),
+                 "guide": pages.guide_main_html(texts, second_opinion),
+                 pages.CRITERIA_PAGE: pages.criteria_main_html(texts, criteria, second_opinion),
+                 "terms": pages.terms_main_html(texts, second_opinion)}
+        if not second_opinion:
+            del mains[pages.OPINION_PAGE]
         for page, main in mains.items():
             document = pages.document_html(
                 page, texts, main, assets_version=versions["assets"], indexing=indexing,
-                settings=settings if page == "home" else {"language": language},
+                settings=settings if page == "home" else {"language": language}, second_opinion=second_opinion,
             )
             write_page(output / pages.page_path(page, language).lstrip("/") / "index.html", document)
         if language == DEFAULT_LANGUAGE:
             missing = pages.document_html(
                 pages.MISSING_PAGE, texts, pages.missing_main_html(texts), assets_version=versions["assets"],
-                settings={"language": language},
+                settings={"language": language}, second_opinion=second_opinion,
             )
             write_page(output / "404.html", missing)
 
 
 def build_site(output: Path = DIST, cache: Path = CACHE, downloads: Downloads = DOWNLOADS,
-               portal: str | None = None, indexing: bool | None = None) -> Path:
+               portal: str | None = None, indexing: bool | None = None, second_opinion: bool | None = None) -> Path:
     """Writes the whole site into the output folder and returns the folder.
 
     The folder is emptied first; a folder that is not empty and was not written by an earlier
-    build is left alone and RuntimeError is raised.
+    build is left alone and RuntimeError is raised. Without a position for the second opinion,
+    the switch of web/features.json decides.
     """
+    from web.features import load_features
     from web.icon_images import favicon_ico, social_image_png, touch_icon_png
     from web.icons import favicon_svg
+
+    if second_opinion is None:
+        second_opinion = load_features()["second_opinion"]
 
     portal = (portal or os.environ.get(PORTAL_VARIABLE) or DEFAULT_PORTAL).rstrip("/")
     if indexing is None:
@@ -291,7 +305,7 @@ def build_site(output: Path = DIST, cache: Path = CACHE, downloads: Downloads = 
         "checks": short_hash((engine / "checks.zip").read_bytes()),
         "excel": short_hash((engine / "excel.zip").read_bytes()),
     }
-    write_pages(output, portal, indexing, versions)
+    write_pages(output, portal, indexing, versions, second_opinion=second_opinion)
     (output / "_headers").write_text(headers_file_text(portal, indexing), encoding="utf-8", newline="\n")
     return output
 
@@ -299,12 +313,14 @@ def build_site(output: Path = DIST, cache: Path = CACHE, downloads: Downloads = 
 def main() -> int:
     try:
         site = build_site()
-    except RuntimeError as error:
+    except (RuntimeError, ValueError) as error:
         print(f"Build failed: {error}", file=sys.stderr)
         return 1
     files = [path for path in site.rglob("*") if path.is_file()]
     megabytes = sum(path.stat().st_size for path in files) / 1_000_000
-    print(f"Site written to {site.relative_to(ROOT).as_posix()}: {len(files)} files, {megabytes:.1f} MB")
+    opinion = "on" if (site / "second-opinion" / "index.html").is_file() else "off"
+    print(f"Site written to {site.relative_to(ROOT).as_posix()}: {len(files)} files, {megabytes:.1f} MB, "
+          f"second opinion {opinion}")
     return 0
 
 
