@@ -1,0 +1,884 @@
+{
+ "checked_utc_start": "2026-12-04T18:20:21+00:00",
+ "checked_utc_end": "2026-12-04T18:21:19+00:00",
+ "action": "https://data.gov.gr/api/3/action/package_show",
+ "pause_seconds": 1.0,
+ "certificates": "trust store of the operating system",
+ "datasets": 54,
+ "requests": 54,
+ "answers": [
+  {
+   "id": "b0e95de8-4b5a-49d3-9e84-e5ce9ed98ea5",
+   "requested_utc": "2026-12-04T18:20:22+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=b0e95de8-4b5a-49d3-9e84-e5ce9ed98ea5",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου b0e95de8-4b5a-49d3-9e84-e5ce9ed98ea5."
+    },
+    "success": false
+   },
+   "name": "apofaseis-gia-e3etaseis-apokthshs-ptyxioy-radioerasitexnwn"
+  },
+  {
+   "id": "f7902ff9-d5f3-4d6a-bf76-ae004a81f39d",
+   "requested_utc": "2026-12-04T18:20:23+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=f7902ff9-d5f3-4d6a-bf76-ae004a81f39d",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου f7902ff9-d5f3-4d6a-bf76-ae004a81f39d."
+    },
+    "success": false
+   },
+   "name": "apofaseis-gia-e3etaseis-apokthshs-pee-odikwn-metaforewn"
+  },
+  {
+   "id": "3d5f163d-3cfe-4ac9-b1b2-89b9a5eb0f57",
+   "requested_utc": "2026-12-04T18:20:24+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=3d5f163d-3cfe-4ac9-b1b2-89b9a5eb0f57",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 3d5f163d-3cfe-4ac9-b1b2-89b9a5eb0f57."
+    },
+    "success": false
+   },
+   "name": "apofaseis-gia-e3etaseis-apokthshs-pistopoihtikwn-adr-odhgwn"
+  },
+  {
+   "id": "1d8337b6-9a51-4b10-8ed3-805bbc50cf8e",
+   "requested_utc": "2026-12-04T18:20:25+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=1d8337b6-9a51-4b10-8ed3-805bbc50cf8e",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 1d8337b6-9a51-4b10-8ed3-805bbc50cf8e."
+    },
+    "success": false
+   },
+   "name": "apofaseis-synedriasewn-epitrophs-poiothtas-zwhs-apo-to-2011"
+  },
+  {
+   "id": "61f2e32a-3b12-4daa-ac7c-7d2ee0ae5822",
+   "requested_utc": "2026-12-04T18:20:26+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=61f2e32a-3b12-4daa-ac7c-7d2ee0ae5822",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 61f2e32a-3b12-4daa-ac7c-7d2ee0ae5822."
+    },
+    "success": false
+   },
+   "name": "apofaseis-synedriasewn-oikonomikhs-epitrophs-apo-to-2011"
+  },
+  {
+   "id": "90abf010-1038-4fb2-87a9-edb213c42521",
+   "requested_utc": "2026-12-04T18:20:27+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=90abf010-1038-4fb2-87a9-edb213c42521",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 90abf010-1038-4fb2-87a9-edb213c42521."
+    },
+    "success": false
+   },
+   "name": "apofaseis-synedriasewn-toy-dhmotikoy-symboylioy-apo-to-2011"
+  },
+  {
+   "id": "2ae13d60-b531-41c7-a508-f38e9a858414",
+   "requested_utc": "2026-12-04T18:20:29+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=2ae13d60-b531-41c7-a508-f38e9a858414",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 2ae13d60-b531-41c7-a508-f38e9a858414."
+    },
+    "success": false
+   },
+   "name": "apografh-metoxwn-merismatoyxwn-metoxiko-tameio-stratoy"
+  },
+  {
+   "id": "c2c3afeb-4d2e-4f0c-8423-6d30fad0e7dc",
+   "requested_utc": "2026-12-04T18:20:30+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=c2c3afeb-4d2e-4f0c-8423-6d30fad0e7dc",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου c2c3afeb-4d2e-4f0c-8423-6d30fad0e7dc."
+    },
+    "success": false
+   },
+   "name": "arxeio-laikwn-agorwn-attikhs"
+  },
+  {
+   "id": "9d3b501e-81da-419d-8f38-c6f706173604",
+   "requested_utc": "2026-12-04T18:20:31+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=9d3b501e-81da-419d-8f38-c6f706173604",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 9d3b501e-81da-419d-8f38-c6f706173604."
+    },
+    "success": false
+   },
+   "name": "attajjotp1woe1s"
+  },
+  {
+   "id": "4b3a78c2-7214-4195-a024-0fa9e42c5aab",
+   "requested_utc": "2026-12-04T18:20:32+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=4b3a78c2-7214-4195-a024-0fa9e42c5aab",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 4b3a78c2-7214-4195-a024-0fa9e42c5aab."
+    },
+    "success": false
+   },
+   "name": "deltia-typoy-perifereias-attikhs"
+  },
+  {
+   "id": "8c562c24-8ed8-4d96-a3c8-9a2502a2da80",
+   "requested_utc": "2026-12-04T18:20:33+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=8c562c24-8ed8-4d96-a3c8-9a2502a2da80",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 8c562c24-8ed8-4d96-a3c8-9a2502a2da80."
+    },
+    "success": false
+   },
+   "name": "dhmosieyseis-fakelwn-meletwn-periballontikwn-epiptwsewn"
+  },
+  {
+   "id": "155d7fa3-7a60-4919-b60f-e941a475d2a5",
+   "requested_utc": "2026-12-04T18:20:34+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=155d7fa3-7a60-4919-b60f-e941a475d2a5",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 155d7fa3-7a60-4919-b60f-e941a475d2a5."
+    },
+    "success": false
+   },
+   "name": "diagwnismoi-prosklhseis-ekdhlwshs-endiaferontos-h-me-diapragmateysh-timhs"
+  },
+  {
+   "id": "9548b443-d633-499c-9a78-e5f40c1e0fdf",
+   "requested_utc": "2026-12-04T18:20:35+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=9548b443-d633-499c-9a78-e5f40c1e0fdf",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 9548b443-d633-499c-9a78-e5f40c1e0fdf."
+    },
+    "success": false
+   },
+   "name": "diey8ynseis-thlefwna-tmhmatwn-d-nshs-apkp"
+  },
+  {
+   "id": "84c5cce4-0de6-4f29-9522-86138e19d6d1",
+   "requested_utc": "2026-12-04T18:20:36+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=84c5cce4-0de6-4f29-9522-86138e19d6d1",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 84c5cce4-0de6-4f29-9522-86138e19d6d1."
+    },
+    "success": false
+   },
+   "name": "eidikes-ek8eseis-perifereiakoy-symparastath-toy-polith-and-ths-epixeirhshs"
+  },
+  {
+   "id": "d07c1369-12e1-44d3-8377-31a11411d91e",
+   "requested_utc": "2026-12-04T18:20:37+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=d07c1369-12e1-44d3-8377-31a11411d91e",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου d07c1369-12e1-44d3-8377-31a11411d91e."
+    },
+    "success": false
+   },
+   "name": "ethsies-ek8eseis-perifereiakoy-symparastath-toy-polith-and-ths-epixeirhshs"
+  },
+  {
+   "id": "aecbc8b7-28d7-4584-a748-baf70e7bceb6",
+   "requested_utc": "2026-12-04T18:20:38+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=aecbc8b7-28d7-4584-a748-baf70e7bceb6",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου aecbc8b7-28d7-4584-a748-baf70e7bceb6."
+    },
+    "success": false
+   },
+   "name": "https-www1-gsis-gr-gspp-dhpe-faces-adf-task-flow"
+  },
+  {
+   "id": "48efc1a7-8a33-4b67-97de-59ac2b81c3e0",
+   "requested_utc": "2026-12-04T18:20:39+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=48efc1a7-8a33-4b67-97de-59ac2b81c3e0",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 48efc1a7-8a33-4b67-97de-59ac2b81c3e0."
+    },
+    "success": false
+   },
+   "name": "isologismos-2015-dhmoy-farsalwn"
+  },
+  {
+   "id": "afab5857-af16-42ce-ae3c-4d7ffb956750",
+   "requested_utc": "2026-12-04T18:20:40+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=afab5857-af16-42ce-ae3c-4d7ffb956750",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου afab5857-af16-42ce-ae3c-4d7ffb956750."
+    },
+    "success": false
+   },
+   "name": "kanonismos-ka8ariothtas-dhmos-larisaiwn"
+  },
+  {
+   "id": "e0fed0fa-e319-477f-8f0c-b34a87573412",
+   "requested_utc": "2026-12-04T18:20:41+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=e0fed0fa-e319-477f-8f0c-b34a87573412",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου e0fed0fa-e319-477f-8f0c-b34a87573412."
+    },
+    "success": false
+   },
+   "name": "listes-anamonhs-eidikeyshs-iatrwn"
+  },
+  {
+   "id": "7d318ab7-3704-4e02-b493-389b7aff9856",
+   "requested_utc": "2026-12-04T18:20:43+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=7d318ab7-3704-4e02-b493-389b7aff9856",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 7d318ab7-3704-4e02-b493-389b7aff9856."
+    },
+    "success": false
+   },
+   "name": "metafrasmena-deltia-typoy"
+  },
+  {
+   "id": "5189ca17-a3e4-4445-9ec2-02fbf5c60201",
+   "requested_utc": "2026-12-04T18:20:44+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=5189ca17-a3e4-4445-9ec2-02fbf5c60201",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 5189ca17-a3e4-4445-9ec2-02fbf5c60201."
+    },
+    "success": false
+   },
+   "name": "metafora-ma8htwn-perifereias-attikhs"
+  },
+  {
+   "id": "2d728499-177f-4656-8ac4-707a927e7ac3",
+   "requested_utc": "2026-12-04T18:20:45+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=2d728499-177f-4656-8ac4-707a927e7ac3",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 2d728499-177f-4656-8ac4-707a927e7ac3."
+    },
+    "success": false
+   },
+   "name": "mhtrwo-8ermainomenwn-xwrwn"
+  },
+  {
+   "id": "3f7ce180-40da-47b8-af4e-7c9a829744e4",
+   "requested_utc": "2026-12-04T18:20:46+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=3f7ce180-40da-47b8-af4e-7c9a829744e4",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 3f7ce180-40da-47b8-af4e-7c9a829744e4."
+    },
+    "success": false
+   },
+   "name": "neoi-gewrgoi-perif-8essalias-2009-d-nsh-agrot-ypo8-8essalias"
+  },
+  {
+   "id": "087fa12c-e1f4-4e4d-a5be-dedc6381a0ce",
+   "requested_utc": "2026-12-04T18:20:47+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=087fa12c-e1f4-4e4d-a5be-dedc6381a0ce",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 087fa12c-e1f4-4e4d-a5be-dedc6381a0ce."
+    },
+    "success": false
+   },
+   "name": "neoi-gewrgoi-perif-8essalias-2014-d-nsh-agrot-ypo8-8essalias"
+  },
+  {
+   "id": "3448b28b-39f2-4061-8c8e-e264363dd847",
+   "requested_utc": "2026-12-04T18:20:48+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=3448b28b-39f2-4061-8c8e-e264363dd847",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 3448b28b-39f2-4061-8c8e-e264363dd847."
+    },
+    "success": false
+   },
+   "name": "parabola-prostima-d-nsh-allodapwn-kai-metanasteyshs"
+  },
+  {
+   "id": "0a0c4338-4140-4cbf-982a-4c931d01f3f1",
+   "requested_utc": "2026-12-04T18:20:49+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=0a0c4338-4140-4cbf-982a-4c931d01f3f1",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 0a0c4338-4140-4cbf-982a-4c931d01f3f1."
+    },
+    "success": false
+   },
+   "name": "plhroforiako-deltio-dhmos-larisaiwn"
+  },
+  {
+   "id": "f58fd58c-2824-42c0-a970-ce317379556e",
+   "requested_utc": "2026-12-04T18:20:50+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=f58fd58c-2824-42c0-a970-ce317379556e",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου f58fd58c-2824-42c0-a970-ce317379556e."
+    },
+    "success": false
+   },
+   "name": "diakiryxeis"
+  },
+  {
+   "id": "5b0c7810-f778-427b-9a46-6a97cbb0dda4",
+   "requested_utc": "2026-12-04T18:20:51+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=5b0c7810-f778-427b-9a46-6a97cbb0dda4",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 5b0c7810-f778-427b-9a46-6a97cbb0dda4."
+    },
+    "success": false
+   },
+   "name": "prowrh-synta3iodothsh-agrotwn-d-nsh-agr-ypo8-8essalias"
+  },
+  {
+   "id": "e20aa88f-bb9c-4b91-8b75-1c984ca8ec33",
+   "requested_utc": "2026-12-04T18:20:52+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=e20aa88f-bb9c-4b91-8b75-1c984ca8ec33",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου e20aa88f-bb9c-4b91-8b75-1c984ca8ec33."
+    },
+    "success": false
+   },
+   "name": "synedriaseis-perifereiakoy-symboylioy-perifereias-attikhs"
+  },
+  {
+   "id": "a2bb0df7-486c-4748-8760-fc11dd4bd859",
+   "requested_utc": "2026-12-04T18:20:53+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=a2bb0df7-486c-4748-8760-fc11dd4bd859",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου a2bb0df7-486c-4748-8760-fc11dd4bd859."
+    },
+    "success": false
+   },
+   "name": "antikeimenikos-prosdiorismos-forologhteas-a3ias-akinhtwn-diagrammata"
+  },
+  {
+   "id": "68440fee-e382-4496-afc9-5bc6d8f087e6",
+   "requested_utc": "2026-12-04T18:20:54+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=68440fee-e382-4496-afc9-5bc6d8f087e6",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 68440fee-e382-4496-afc9-5bc6d8f087e6."
+    },
+    "success": false
+   },
+   "name": "antikeimenikos-prosdiorismos-forologhteas-a3ias-akinhtwn-eggrafa"
+  },
+  {
+   "id": "e57a4c38-7923-40c5-bc8c-30ecfb3fceda",
+   "requested_utc": "2026-12-04T18:20:55+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=e57a4c38-7923-40c5-bc8c-30ecfb3fceda",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου e57a4c38-7923-40c5-bc8c-30ecfb3fceda."
+    },
+    "success": false
+   },
+   "name": "dcat-ap-raise-harvester-ttep1qepe1as-kevtp1kns-makedovias-__"
+  },
+  {
+   "id": "926f9ca2-9922-4b39-ad49-7d280d8d0f5d",
+   "requested_utc": "2026-12-04T18:20:57+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=926f9ca2-9922-4b39-ad49-7d280d8d0f5d",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 926f9ca2-9922-4b39-ad49-7d280d8d0f5d."
+    },
+    "success": false
+   },
+   "name": "dcat-ap-raise-harvester-ttep1qepe1as-kevtp1kns-makedovias-__-1"
+  },
+  {
+   "id": "fc65b948-3fcb-4d11-a466-ae6abb621f59",
+   "requested_utc": "2026-12-04T18:20:58+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=fc65b948-3fcb-4d11-a466-ae6abb621f59",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου fc65b948-3fcb-4d11-a466-ae6abb621f59."
+    },
+    "success": false
+   },
+   "name": "stoicheia-diorismon-proslipseon-gia-ta-eti-2021-2025"
+  },
+  {
+   "id": "754f6d26-803e-4819-a016-0eae88b4d82e",
+   "requested_utc": "2026-12-04T18:20:59+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=754f6d26-803e-4819-a016-0eae88b4d82e",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 754f6d26-803e-4819-a016-0eae88b4d82e."
+    },
+    "success": false
+   },
+   "name": "protogeni-aitimata-genikon-promitheion-kai-ypiresion-organikon-monadon-tis-apokentromenis-dioikisis-"
+  },
+  {
+   "id": "13186157-6c36-4ffd-bc74-2a42a6abfca0",
+   "requested_utc": "2026-12-04T18:21:00+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=13186157-6c36-4ffd-bc74-2a42a6abfca0",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 13186157-6c36-4ffd-bc74-2a42a6abfca0."
+    },
+    "success": false
+   },
+   "name": "prokiryxeis-gia-diagonismoys-ano-ton-orion-tis-apokentromenis-dioikisis-attikis-apo-to-etos-2017-kai"
+  },
+  {
+   "id": "f333dafd-dd03-4843-b6ae-b7a0de1e1c2e",
+   "requested_utc": "2026-12-04T18:21:01+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=f333dafd-dd03-4843-b6ae-b7a0de1e1c2e",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου f333dafd-dd03-4843-b6ae-b7a0de1e1c2e."
+    },
+    "success": false
+   },
+   "name": "protogeni-aitimata-organikon-monadon-tis-apokentromenis-dioikisis-attikis-gia-syntirisi-ochimaton-ap"
+  },
+  {
+   "id": "bde9a631-6bcd-45e7-9a4c-0ba80ee908a9",
+   "requested_utc": "2026-12-04T18:21:02+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=bde9a631-6bcd-45e7-9a4c-0ba80ee908a9",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου bde9a631-6bcd-45e7-9a4c-0ba80ee908a9."
+    },
+    "success": false
+   },
+   "name": "stoicheia-kinitikotitas-prosopikoy-metataxeon-metaforon-apospaseon-gia-ta-eti-2021-2025"
+  },
+  {
+   "id": "5bc2f7c3-0b26-434a-b991-8b54904bcd96",
+   "requested_utc": "2026-12-04T18:21:03+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=5bc2f7c3-0b26-434a-b991-8b54904bcd96",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 5bc2f7c3-0b26-434a-b991-8b54904bcd96."
+    },
+    "success": false
+   },
+   "name": "miniaia-stoicheia-ektelesis-proypologismoy-etoys-2025"
+  },
+  {
+   "id": "efc6d26f-e3f6-4636-bc42-8c1c90818671",
+   "requested_utc": "2026-12-04T18:21:04+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=efc6d26f-e3f6-4636-bc42-8c1c90818671",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου efc6d26f-e3f6-4636-bc42-8c1c90818671."
+    },
+    "success": false
+   },
+   "name": "triminiaia-stoicheia-ylopoiisis-dimosionomikon-stochon-etoys-2025"
+  },
+  {
+   "id": "b51c1a8e-d3ba-4322-acff-9696df17cad3",
+   "requested_utc": "2026-12-04T18:21:05+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=b51c1a8e-d3ba-4322-acff-9696df17cad3",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου b51c1a8e-d3ba-4322-acff-9696df17cad3."
+    },
+    "success": false
+   },
+   "name": "triminiaia-stoicheia-apokliseon-dimosionomikon-stochon-etoys-2025"
+  },
+  {
+   "id": "a252452b-435a-45dc-90ee-56cf7539ec3e",
+   "requested_utc": "2026-12-04T18:21:06+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=a252452b-435a-45dc-90ee-56cf7539ec3e",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου a252452b-435a-45dc-90ee-56cf7539ec3e."
+    },
+    "success": false
+   },
+   "name": "aitimata-enischysis-anakatanomis-pistoseon-pros-to-geniko-logistirio-toy-kratoys-gia-to-etos-2025"
+  },
+  {
+   "id": "2ad079f3-23d1-4603-a98e-dca54af2d9f2",
+   "requested_utc": "2026-12-04T18:21:07+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=2ad079f3-23d1-4603-a98e-dca54af2d9f2",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 2ad079f3-23d1-4603-a98e-dca54af2d9f2."
+    },
+    "success": false
+   },
+   "name": "aitimata-apozimiosis-idioton-logo-trochaion-me-ochimata-toy-ellinikoy-dimosioy-gia-to-etos-2025"
+  },
+  {
+   "id": "fc0eea26-c67a-4a38-9d3f-25242214e632",
+   "requested_utc": "2026-12-04T18:21:08+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=fc0eea26-c67a-4a38-9d3f-25242214e632",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου fc0eea26-c67a-4a38-9d3f-25242214e632."
+    },
+    "success": false
+   },
+   "name": "aitimata-amoivis-kidemonon-scholazoyson-klironomion-gia-to-etos-2025"
+  },
+  {
+   "id": "c9b8f8f1-fc09-48cf-a070-4b5d9fabb065",
+   "requested_utc": "2026-12-04T18:21:10+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=c9b8f8f1-fc09-48cf-a070-4b5d9fabb065",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου c9b8f8f1-fc09-48cf-a070-4b5d9fabb065."
+    },
+    "success": false
+   },
+   "name": "anamorfoseis-proypologismoy"
+  },
+  {
+   "id": "d2922a74-8322-40aa-b4ca-3b35cd590992",
+   "requested_utc": "2026-12-04T18:21:11+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=d2922a74-8322-40aa-b4ca-3b35cd590992",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου d2922a74-8322-40aa-b4ca-3b35cd590992."
+    },
+    "success": false
+   },
+   "name": "apofaseis-diathesis-kratikon-ochimaton"
+  },
+  {
+   "id": "67cdb03d-f6f3-435b-b40b-37f27eda6d81",
+   "requested_utc": "2026-12-04T18:21:12+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=67cdb03d-f6f3-435b-b40b-37f27eda6d81",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 67cdb03d-f6f3-435b-b40b-37f27eda6d81."
+    },
+    "success": false
+   },
+   "name": "egkriseis-yperkatanalosis-kaysimon-ochimaton-a-d-a"
+  },
+  {
+   "id": "af9c0099-2c22-4a9d-8c90-7dacd6036bdb",
+   "requested_utc": "2026-12-04T18:21:13+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=af9c0099-2c22-4a9d-8c90-7dacd6036bdb",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου af9c0099-2c22-4a9d-8c90-7dacd6036bdb."
+    },
+    "success": false
+   },
+   "name": "apofasi-gia-diathesi-anoikton-dedomenon-toy-ethnikoy-organismoy-exetaseon-e-o-e"
+  },
+  {
+   "id": "72dcfd94-2e08-461f-909c-651e8d761f15",
+   "requested_utc": "2026-12-04T18:21:14+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=72dcfd94-2e08-461f-909c-651e8d761f15",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 72dcfd94-2e08-461f-909c-651e8d761f15."
+    },
+    "success": false
+   },
+   "name": "dcat-ap-raise-harvester-ttep1qepe1as-kevtp1kns-makedovias-2026"
+  },
+  {
+   "id": "bd873a66-aaed-455b-980e-c359e6306d4b",
+   "requested_utc": "2026-12-04T18:21:15+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=bd873a66-aaed-455b-980e-c359e6306d4b",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου bd873a66-aaed-455b-980e-c359e6306d4b."
+    },
+    "success": false
+   },
+   "name": "dcat-ap-raise-harvester-ttep1qepe1as-kevtp1kns-makedovias-2007-2026"
+  },
+  {
+   "id": "62ad1234-82b4-4f92-aded-4c68dd23ead7",
+   "requested_utc": "2026-12-04T18:21:16+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=62ad1234-82b4-4f92-aded-4c68dd23ead7",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 62ad1234-82b4-4f92-aded-4c68dd23ead7."
+    },
+    "success": false
+   },
+   "name": "dcat-ap-raise-harvester-ttep1qepe1as-kevtp1kns-makedovias-super-market-2025-2026"
+  },
+  {
+   "id": "058ee5f7-00ef-49ca-8ff1-f6dee31a57dd",
+   "requested_utc": "2026-12-04T18:21:17+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=058ee5f7-00ef-49ca-8ff1-f6dee31a57dd",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 058ee5f7-00ef-49ca-8ff1-f6dee31a57dd."
+    },
+    "success": false
+   },
+   "name": "apofaseis-diakyvernisis-dedomenon-dimoy-agioy-vasileioy"
+  },
+  {
+   "id": "1159c581-1e64-4c28-9bc0-167cc38a6c70",
+   "requested_utc": "2026-12-04T18:21:18+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=1159c581-1e64-4c28-9bc0-167cc38a6c70",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 1159c581-1e64-4c28-9bc0-167cc38a6c70."
+    },
+    "success": false
+   },
+   "name": "apofaseis"
+  },
+  {
+   "id": "68ec5f3f-422c-40c3-9813-b4dfd19a1d37",
+   "requested_utc": "2026-12-04T18:21:19+00:00",
+   "attempts": 1,
+   "url": "https://data.gov.gr/api/3/action/package_show?id=68ec5f3f-422c-40c3-9813-b4dfd19a1d37",
+   "http_status": 403,
+   "body": {
+    "help": "https://data.gov.gr/api/3/action/help_show?name=package_show",
+    "error": {
+     "__type": "Authorization Error",
+     "message": "Αδύνατη Πρόσβαση: Ο χρήστης  δεν έχει εξουσιοδότηση για την ανάγνωση του πακέτου 68ec5f3f-422c-40c3-9813-b4dfd19a1d37."
+    },
+    "success": false
+   },
+   "name": "pinakas-synoloy-dedomenon-pros-diathesi"
+  }
+ ],
+ "snapshots": [
+  "catalog_2026-10-24.jsonl.gz",
+  "catalog_2026-11-25.jsonl.gz"
+ ],
+ "software": {
+  "script": "scripts/24_removed_datasets.py",
+  "python": "3.14.8",
+  "requests": "2.34.2"
+ }
+}
